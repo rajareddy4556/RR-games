@@ -3,7 +3,7 @@ const mat=(color,roughness=.8,metalness=.05)=>new THREE.MeshStandardMaterial({co
 export class CityWorld{
  constructor(scene){
   this.scene=scene;this.roadSegments=[];this.decor=[];this.traffic=[];
-  this.makeGround();this.makeRoad();this.makeCity();this.makeTraffic();
+  this.makeGround();this.makeRoad();this.makeCity();this.makeStreetProps();this.makeTraffic();
  }
  makeGround(){const ground=new THREE.Mesh(new THREE.PlaneGeometry(1800,1800),mat(0x17241f));ground.rotation.x=-Math.PI/2;ground.position.y=-.18;ground.receiveShadow=true;this.scene.add(ground)}
  makeRoad(){
@@ -36,6 +36,28 @@ export class CityWorld{
    p.position.set(side*14.8,0,z);this.scene.add(p);this.decor.push(p);
   }
  }
+ makeStreetProps(){
+  const trunk=mat(0x554334),leafA=mat(0x1e5a48),leafB=mat(0x2c7654);
+  for(let i=0;i<54;i++){
+   const side=i%2===0?-1:1,z=-820+Math.floor(i/2)*62+(Math.random()-.5)*18;
+   const tree=new THREE.Group();
+   const stem=new THREE.Mesh(new THREE.CylinderGeometry(.16,.23,2.8,7),trunk);stem.position.y=1.4;tree.add(stem);
+   const crown=new THREE.Mesh(new THREE.ConeGeometry(1.35,3.6,7),i%3?leafA:leafB);crown.position.y=4;tree.add(crown);
+   const crown2=new THREE.Mesh(new THREE.ConeGeometry(.92,2.5,7),leafB);crown2.position.y=5.25;tree.add(crown2);
+   tree.position.set(side*(17+Math.random()*4),0,z);this.scene.add(tree);this.decor.push(tree);
+  }
+  const signMat=new THREE.MeshStandardMaterial({color:0x102a3a,emissive:0x063c59,emissiveIntensity:.75,metalness:.35,roughness:.4});
+  const signText=mat(0x9eeaff,.3,.25);
+  const names=["NIGHT RUN","RR MOTORSPORT","CITY LIMITS","TURBO ZONE","STREET 01","NO LIMIT"];
+  for(let i=0;i<18;i++){
+   const side=i%2===0?-1:1,z=-790+Math.floor(i/2)*91;
+   const board=new THREE.Group();
+   const panel=new THREE.Mesh(new THREE.BoxGeometry(5,.95,.18),signMat);panel.position.y=5.4;board.add(panel);
+   const stripe=new THREE.Mesh(new THREE.BoxGeometry(3.6,.07,.2),signText);stripe.position.set(0,5.42,.11);board.add(stripe);
+   const post=new THREE.Mesh(new THREE.BoxGeometry(.12,5,.12),mat(0x65717b,.6,.5));post.position.y=2.5;board.add(post);
+   board.position.set(side*16.7,0,z);this.scene.add(board);this.decor.push(board);
+  }
+ }
  makeTraffic(){
   const colors=[0xd74e42,0xe1b84d,0x527fa5,0x9c9fa4,0x438d69,0x9b78b7];
   for(let i=0;i<10;i++){
@@ -51,7 +73,7 @@ export class CityWorld{
   for(const d of this.decor){d.position.z+=playerSpeed*dt;if(d.position.z>45)d.position.z-=1700}
   for(const car of this.traffic){
    car.position.z+=(playerSpeed-car.userData.speed)*dt;
-   if(car.position.z>24){car.position.z=-420-Math.random()*220;car.userData.speed=18+Math.random()*16}
+   if(car.position.z>24){car.position.z=-420-Math.random()*220;car.userData.speed=18+Math.random()*16;car.userData.nearMissed=false}
    if(car.position.z<-680)car.position.z=-420;
   }
  }
