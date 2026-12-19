@@ -25,3 +25,8 @@
 #toast{z-index:8}
 @media(orientation:portrait){#raceGoal{top:calc(env(safe-area-inset-top) + 174px);width:42vw;min-width:145px;padding:6px 8px}#raceGoal b{font-size:9px}.hud-left,.hud-right{padding:8px 10px}.health-label{font-size:8px}.scoreline{font-size:8px}}
 @media(orientation:landscape){#raceGoal{top:calc(env(safe-area-inset-top) + 12px);left:50%;width:190px}#cameraModes{top:calc(env(safe-area-inset-top) + 68px)}}
+
+
+#controls button.pressed{filter:brightness(1.55);transform:translateY(2px) scale(.96);box-shadow:0 0 0 2px #7ce8ff66,0 0 22px #20bfff66}
+button:focus-visible{outline:2px solid #8ceaff;outline-offset:3px}
+#start:disabled{opacity:.65}
