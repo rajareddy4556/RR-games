@@ -135,7 +135,11 @@ try {
   $("#playAgain")?.addEventListener("click", resetRun);
   $("#pauseBtn")?.addEventListener("click", () => { if (running) setPause(!paused); });
   $("#resume")?.addEventListener("click", () => setPause(false));
-  $("#carSelect")?.addEventListener("change", () => toast("RIDE SELECTED · START A NEW RUN"));
+  $("#carSelect")?.addEventListener("change", e => {
+    const nextColor = Number.parseInt(e.currentTarget.value, 16);
+    if (Number.isFinite(nextColor)) car.userData.setPaint?.(nextColor);
+    toast("LIVERY UPDATED");
+  });
   addEventListener("keydown", e => {
     if (e.code === "Escape" && running) setPause(!paused);
   });
