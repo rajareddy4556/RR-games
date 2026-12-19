@@ -42,7 +42,8 @@ export class VehicleController{
   const steer=(input.right?1:0)-(input.left?1:0),drifting=input.brake&&this.speed>16;
   this.steer=THREE.MathUtils.damp(this.steer,steer,drifting?7:11,dt);
   const grip=drifting?1.45:1;
-  const turnRate=.95*THREE.MathUtils.clamp(this.speed/28,.22,1);\n  this.heading-=this.steer*turnRate*grip*dt;
+  const turnRate=.95*THREE.MathUtils.clamp(this.speed/28,.22,1);
+  this.heading-=this.steer*turnRate*grip*dt;
   this.slip=THREE.MathUtils.damp(this.slip,drifting?-this.steer*.42:0,drifting?2.4:5,dt);
   this.mesh.rotation.y=this.heading;
   this.mesh.rotation.z=THREE.MathUtils.damp(this.mesh.rotation.z,-this.steer*(drifting ? 0.32 : 0.13),7,dt);
