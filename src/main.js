@@ -136,7 +136,6 @@ try {
   $("#pauseBtn")?.addEventListener("click", () => { if (running) setPause(!paused); });
   $("#resume")?.addEventListener("click", () => setPause(false));
   $("#carSelect")?.addEventListener("change", () => toast("RIDE SELECTED · START A NEW RUN"));
-  $("#carSelect")?.addEventListener("change", () => toast("RIDE SELECTED · START A NEW RUN"));
   addEventListener("keydown", e => {
     if (e.code === "Escape" && running) setPause(!paused);
   });
