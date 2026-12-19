@@ -13,10 +13,10 @@
 <body>
 <div id="game"></div>
 <div id="hud">
-  <div class="hud-left"><div class="brand">RR <span>STREET LEGENDS</span></div><div class="speedline"><strong id="speed">000</strong><small>KM/H</small></div><div class="sub">DISTANCE <b id="distance">0.00</b> KM</div></div>
-  <div class="hud-right"><div class="pill" id="gear">GEAR 1</div><div class="nitro-label">NITRO <b id="nitro">100%</b></div><div class="nitro-track"><i id="nitrobar"></i></div></div>
+  <div class="hud-left"><div class="brand">RR <span>STREET LEGENDS</span></div><div class="speedline"><strong id="speed">000</strong><small>KM/H</small></div><div class="sub">DISTANCE <b id="distance">0.00</b> KM</div><div class="sub scoreline">SCORE <b id="score">000000</b> · BEST <b id="best">000000</b></div></div>
+  <div class="hud-right"><div class="pill" id="gear">GEAR 1</div><div class="nitro-label">NITRO <b id="nitro">100%</b></div><div class="nitro-track"><i id="nitrobar"></i></div><div class="health-label">CAR CONDITION <b id="condition">100%</b></div><div class="nitro-track condition-track"><i id="conditionbar"></i></div></div>
 </div>
-<div id="toast"></div>
+<div id="toast"></div><div id="raceGoal"><span>STREET CHALLENGE</span><b id="goalText">DRIVE 1.00 KM</b><div class="goal-track"><i id="goalbar"></i></div></div><div id="countdown" aria-live="polite"></div>
 <div id="cameraModes" aria-label="Camera view"><button data-view="chase" class="active">CHASE</button><button data-view="hood">HOOD</button><button data-view="cockpit">COCKPIT</button></div>
 <div id="controls">
   <div class="steer"><button data-control="left" aria-label="Steer left">◀</button><button data-control="right" aria-label="Steer right">▶</button></div>
@@ -27,13 +27,13 @@
     <div class="eyebrow">MOBILE STREET RACING EXPERIENCE</div>
     <h1>RR STREET<br><span>LEGENDS</span></h1>
     <p>Own the streets. Build speed, carve corners and weave through city traffic.</p>
-    <div class="specs"><span>OPEN CITY</span><span>TOUCH + KEYBOARD</span><span>60 FPS TARGET</span></div>
+    <div class="garage"><label for="carSelect">SELECT YOUR RIDE</label><select id="carSelect"><option value="0x13bce8">FALCON GT · TURBO</option><option value="0xe84b55">PHANTOM X · SPORT</option><option value="0xb28cff">SHADOW R · STREET</option></select></div><div class="specs"><span>ENDLESS CITY</span><span>TRAFFIC RUN</span><span>1 KM CHALLENGE</span></div>
     <button id="start">START ENGINE</button>
     <small>Landscape recommended · Internet required</small>
   </div>
 </div>
-<div id="pause" class="screen hidden"><div class="menu-card compact"><div class="eyebrow">SESSION PAUSED</div><h2>TAKE A BREATHER</h2><button id="resume">RESUME DRIVE</button></div></div>
-<button id="pauseBtn" aria-label="Pause game">Ⅱ</button>
+<div id="pause" class="screen hidden"><div class="menu-card compact"><div class="eyebrow">SESSION PAUSED</div><h2>TAKE A BREATHER</h2><button id="resume">RESUME DRIVE</button><button id="restart" class="secondary">RESTART RUN</button></div></div>
+<div id="result" class="screen hidden"><div class="menu-card compact"><div class="eyebrow">CHALLENGE COMPLETE</div><h2 id="resultTitle">NICE RUN</h2><p id="resultSummary">Your city run is complete.</p><button id="playAgain">RACE AGAIN</button></div></div><button id="pauseBtn" aria-label="Pause game">Ⅱ</button>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>
