@@ -1,9 +1,10 @@
 import * as THREE from "three";
+import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 const mat=(color,roughness=.8,metalness=.05)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 export class CityWorld{
  constructor(scene){
   this.scene=scene;this.roadSegments=[];this.decor=[];this.traffic=[];
-  this.makeGround();this.makeRoad();this.makeCity();this.makeStreetProps();this.makeTraffic();
+  this.makeGround();this.makeRoad();this.makeCity();this.makeStreetProps();this.makeTraffic();this.loadTrafficGLB();
  }
  makeGround(){const ground=new THREE.Mesh(new THREE.PlaneGeometry(1800,1800),mat(0x17241f));ground.rotation.x=-Math.PI/2;ground.position.y=-.18;ground.receiveShadow=true;this.scene.add(ground)}
  makeRoad(){
@@ -68,6 +69,30 @@ export class CityWorld{
    const lane=[-7.5,-2.5,2.5,7.5][i%4];group.position.set(lane,0,-35-i*48);group.userData={lane,speed:18+Math.random()*16};this.scene.add(group);this.traffic.push(group);
   }
  }
+
+ loadTrafficGLB(){
+  const url="https://cdn.mint.gg/owned-artifacts/dd322a70526f19c1f472436d7f3bd9631d969debb5148809449bf6fc7a8a858e";
+  new GLTFLoader().load(url,gltf=>{
+   const source=gltf.scene;
+   source.rotation.y=Math.PI;
+   source.updateMatrixWorld(true);
+   const initial=new THREE.Box3().setFromObject(source);
+   const size=initial.getSize(new THREE.Vector3());
+   const scale=3.55/Math.max(size.x,size.z);
+   source.scale.setScalar(scale);
+   source.updateMatrixWorld(true);
+   const bounds=new THREE.Box3().setFromObject(source);
+   const center=bounds.getCenter(new THREE.Vector3());
+   source.position.set(-center.x,-bounds.min.y,-center.z);
+   for(const traffic of this.traffic){
+    const model=source.clone(true);
+    model.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});
+    traffic.clear();
+    traffic.add(model);
+   }
+  },undefined,error=>console.warn("Traffic GLB unavailable; using fallback traffic",error));
+ }
+
  update(dt,playerSpeed,playerX,playerZ){
   for(const d of this.roadSegments){d.position.z+=playerSpeed*dt;if(d.position.z>15)d.position.z-=1700}
   for(const d of this.decor){d.position.z+=playerSpeed*dt;if(d.position.z>45)d.position.z-=1700}
