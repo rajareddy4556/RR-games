@@ -8,12 +8,16 @@ export class CityWorld{
  }
  makeGround(){const ground=new THREE.Mesh(new THREE.PlaneGeometry(1800,1800),mat(0x17241f));ground.rotation.x=-Math.PI/2;ground.position.y=-.18;ground.receiveShadow=true;this.scene.add(ground)}
  makeRoad(){
-  const asphalt=mat(0x252b33,.95),mark=mat(0xe8e5d9),curb=mat(0x858b8e),lane=mat(0xaaa99e);
-  const road=new THREE.Mesh(new THREE.PlaneGeometry(24,1800),asphalt);road.rotation.x=-Math.PI/2;road.receiveShadow=true;this.scene.add(road);
-  for(const x of [-11.8,11.8]){const edge=new THREE.Mesh(new THREE.BoxGeometry(.22,.12,1800),mark);edge.position.set(x,.04,0);this.scene.add(edge)}
-  for(const x of [-4,4]){const stripe=new THREE.Mesh(new THREE.BoxGeometry(.12,.035,1800),lane);stripe.position.set(x,.035,0);this.scene.add(stripe)}
-  for(let z=-850;z<850;z+=13){const dash=new THREE.Mesh(new THREE.BoxGeometry(.16,.035,5.5),mark);dash.position.set(0,.045,z);this.scene.add(dash);this.roadSegments.push(dash)}
-  for(const side of [-1,1]){const sidewalk=new THREE.Mesh(new THREE.BoxGeometry(3,.24,1800),curb);sidewalk.position.set(side*13.5,-.02,0);this.scene.add(sidewalk)}
+  const asphalt=mat(0x55534b,.98),edgeMat=mat(0x9a927e),seam=mat(0x45443e);
+  const road=new THREE.Mesh(new THREE.PlaneGeometry(22,1800),asphalt);road.rotation.x=-Math.PI/2;road.receiveShadow=true;this.scene.add(road);
+  // Subtle transverse stone joints make the route feel like a village avenue, not a modern highway.
+  for(let z=-875;z<875;z+=8){
+   const joint=new THREE.Mesh(new THREE.BoxGeometry(21.7,.018,.055),seam);joint.position.set(0,.012,z);this.scene.add(joint);this.roadSegments.push(joint);
+  }
+  for(const side of [-1,1]){
+   const curb=new THREE.Mesh(new THREE.BoxGeometry(.55,.32,1800),edgeMat);curb.position.set(side*11.25,-.02,0);this.scene.add(curb);
+   const sidewalk=new THREE.Mesh(new THREE.BoxGeometry(3.5,.22,1800),mat(0x777466));sidewalk.position.set(side*13.1,-.06,0);this.scene.add(sidewalk);
+  }
  }
  makeCity(){
   // Leaf-inspired shinobi village: compact timber homes and curved tiled roofs.
