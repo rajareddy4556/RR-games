@@ -33,3 +33,5 @@ button:focus-visible{outline:2px solid #8ceaff;outline-offset:3px}
 
 /* Planet exploration interface */
 #raceGoal,#countdown{display:none!important}.scoreline,.health-label,.condition-track{display:none!important}.menu-card{border-color:#8e8cff55;background:linear-gradient(145deg,#17152ff5,#080d20f5)}.menu-card h1 span{color:#70e8e9}.menu-card button{background:linear-gradient(90deg,#26c6d2,#6554c8)}#cameraModes button.active{background:linear-gradient(90deg,#26bfc8,#6554c8)}.brand span{color:#70e8e9}
+
+#weatherLabel{position:fixed;z-index:4;left:50%;top:calc(env(safe-area-inset-top) + 58px);transform:translateX(-50%);padding:7px 11px;border:1px solid #8ce9df55;border-radius:9px;background:#071522c9;color:#a8fff0;font-size:9px;font-weight:950;letter-spacing:1.1px;pointer-events:none;backdrop-filter:blur(8px)}@media(orientation:portrait){#weatherLabel{top:calc(env(safe-area-inset-top) + 163px)}}
