@@ -1,8 +1,9 @@
 import * as THREE from "three";
+import { populateAlienWorld } from "./glb-environment.js";
 const mat=(color,roughness=.85,metalness=.04,emissive=0,intensity=0,transparent=false,opacity=1)=>new THREE.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity:intensity,transparent,opacity});
 const smooth=(a,b,x)=>{const t=THREE.MathUtils.clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 export class OpenPlanet{
- constructor(scene){this.scene=scene;this.time=0;this.weatherTime=0;this.weatherIndex=0;this.weatherNames=["CLEAR","ALIEN RAIN","ION STORM","MIST"];this.size=7200;this.makeTerrain();this.makeOcean();this.makeSky();this.makeRocks();this.makeForest();this.makeDesert();this.makeAlienLife();this.makeSettlements();this.makeCreatures();this.makeLandmarks();this.makeWeather();}
+ constructor(scene){this.scene=scene;this.time=0;this.weatherTime=0;this.weatherIndex=0;this.weatherNames=["CLEAR","ALIEN RAIN","ION STORM","MIST"];this.size=7200;this.makeTerrain();this.makeOcean();this.makeSky();this.makeRocks();this.makeDesert();this.makeLandmarks();this.makeWeather();this.glbEnvironment=populateAlienWorld(this.scene,this);}
  random(seed){let n=seed>>>0;return()=>{n=(n*1664525+1013904223)>>>0;return n/4294967296;};}
  oceanMask(x,z){const d=Math.hypot((x-850)/1080,(z-2050)/900);return 1-smooth(.68,1.08,d);}
  forestMask(x,z){return 1-smooth(850,1500,Math.hypot(x+1550,z-550));}
