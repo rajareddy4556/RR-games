@@ -33,11 +33,11 @@ export class VehicleController{
   const steer=(input.right?1:0)-(input.left?1:0),drifting=input.brake&&this.speed>16;
   this.steer=THREE.MathUtils.damp(this.steer,steer,drifting?7:11,dt);
   const grip=drifting?1.45:1;
-  this.heading-=this.steer*(.45+this.speed*.018)*grip*dt;
+  const turnRate=.95*THREE.MathUtils.clamp(this.speed/28,.22,1);\n  this.heading-=this.steer*turnRate*grip*dt;
   this.slip=THREE.MathUtils.damp(this.slip,drifting?-this.steer*.42:0,drifting?2.4:5,dt);
   this.mesh.rotation.y=this.heading;
   this.mesh.rotation.z=THREE.MathUtils.damp(this.mesh.rotation.z,-this.steer*(drifting ? 0.32 : 0.13),7,dt);
-  this.mesh.position.x+=Math.sin(this.heading)*this.speed*dt+this.slip*this.speed*dt*.18;
+  this.mesh.position.x-=Math.sin(this.heading)*this.speed*dt+this.slip*this.speed*dt*.12;
   this.mesh.position.z-=Math.cos(this.heading)*this.speed*dt;
   this.distance+=this.speed*dt/1000;
   for(const w of this.mesh.userData.wheels){w.pivot.rotation.x-=this.speed*dt*1.8;if(w.front)w.pivot.rotation.y=THREE.MathUtils.damp(w.pivot.rotation.y,-this.steer*.42,8,dt)}
