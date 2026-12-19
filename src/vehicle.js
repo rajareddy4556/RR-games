@@ -57,6 +57,7 @@ export function createCar(color=0x16b9e8){
  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,.07,12),carbon);hub.rotation.x=Math.PI/2;wheelGroup.add(hub);
  const underglow=new THREE.PointLight(color,1.4,5);underglow.position.y=.2;root.add(underglow);
  root.userData.wheels=wheels;root.userData.underglow=underglow;root.userData.steeringWheel=wheelGroup;
+ root.userData.setPaint=(nextColor)=>{paint.color.setHex(nextColor);underglow.color.setHex(nextColor)};
  return root;
 }
 export class VehicleController{
