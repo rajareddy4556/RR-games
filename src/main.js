@@ -41,7 +41,7 @@ try{
  const sun=new THREE.DirectionalLight(0xc8d8ff,2.2);sun.position.set(-90,150,65);scene.add(sun);
  const world=new OpenPlanet(scene);world.setSun(sun);
  const weatherEl=document.createElement("div");weatherEl.id="weatherLabel";weatherEl.textContent="WEATHER · CLEAR";document.body.appendChild(weatherEl);
-  const assetEl=document.createElement("div");assetEl.id="assetLabel";assetEl.textContent="LOADING WORLD GLBS · 0/8";document.body.appendChild(assetEl);
+ const assetEl=document.createElement("div");assetEl.id="assetLabel";assetEl.textContent="LOADING WORLD GLBS · 0/8";document.body.appendChild(assetEl);
  const car=createCar(0x39d9e8);
  car.position.set(0,world.getHeightAt(0,0)+.08,0);scene.add(car);
  const vehicle=new VehicleController(car);
@@ -86,6 +86,7 @@ try{
  function animate(now){
   requestAnimationFrame(animate);
   const dt=Math.min(Math.max((now-last)/1000,0),.04);last=now;
+  if(assetEl&&world.assetStatus){const s=world.assetStatus,finished=s.loaded+s.failed===s.total;assetEl.textContent=finished?(s.failed?`WORLD ASSETS · ${s.loaded}/${s.total} READY`:`WORLD ASSETS READY · ${s.loaded}/${s.total}`):`LOADING WORLD GLBS · ${s.loaded}/${s.total}`;}
   if(running&&!paused){
    const result=vehicle.update(input.state,dt);
    const p=car.position;
@@ -93,7 +94,6 @@ try{
    p.z=THREE.MathUtils.clamp(p.z,-3450,3450);
    p.y=world.getHeightAt(p.x,p.z)+.08;
    world.update(dt,p.x,p.z);if(weatherEl)weatherEl.textContent=world.getBiomeAt(p.x,p.z)+" · "+world.weatherLabel;
-    if(assetEl&&world.assetStatus){const s=world.assetStatus;assetEl.textContent=s.loaded===s.total?"WORLD ASSETS READY · "+s.loaded+"/"+s.total:"LOADING WORLD GLBS · "+s.loaded+"/"+s.total+(s.failed?" · "+s.failed+" FAILED":"");}
    const worldPoint=(x,y,z)=>car.localToWorld(new THREE.Vector3(x,y,z));
    if(cameraMode==="cockpit"){
     camera.position.copy(worldPoint(0,1.48,.48));
