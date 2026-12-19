@@ -39,7 +39,8 @@ try{
  mount.replaceChildren(renderer.domElement);
  scene.add(new THREE.HemisphereLight(0x9ebcff,0x33203d,1.7));
  const sun=new THREE.DirectionalLight(0xc8d8ff,2.2);sun.position.set(-90,150,65);scene.add(sun);
- const world=new OpenPlanet(scene);
+ const world=new OpenPlanet(scene);world.setSun(sun);
+ const weatherEl=document.createElement("div");weatherEl.id="weatherLabel";weatherEl.textContent="WEATHER · CLEAR";document.body.appendChild(weatherEl);
  const car=createCar(0x39d9e8);
  car.position.set(0,world.getHeightAt(0,0)+.08,0);scene.add(car);
  const vehicle=new VehicleController(car);
@@ -90,7 +91,7 @@ try{
    p.x=THREE.MathUtils.clamp(p.x,-3450,3450);
    p.z=THREE.MathUtils.clamp(p.z,-3450,3450);
    p.y=world.getHeightAt(p.x,p.z)+.08;
-   world.update(dt,p.x,p.z);
+   world.update(dt,p.x,p.z);if(weatherEl)weatherEl.textContent="WEATHER · "+world.weatherLabel;
    const worldPoint=(x,y,z)=>car.localToWorld(new THREE.Vector3(x,y,z));
    if(cameraMode==="cockpit"){
     camera.position.copy(worldPoint(0,1.48,.48));
