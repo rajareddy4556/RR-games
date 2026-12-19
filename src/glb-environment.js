@@ -4,14 +4,14 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 // Public-domain CC0 GLBs. Models are fetched once, then instanced by cloning
 // their scene graph so the browser does not download one copy per placement.
 const ASSETS = [
-  {name:"alien tree",url:"https://mint.gg/examples/library-imports/alien-tree.glb",count:34,scale:17,zone:"forest",seed:101},
-  {name:"birch grove",url:"https://cdn.mint.gg/owned-artifacts/0ea73ab81245235514ee009ac719845f57a248a3d0fe7034afa22b83a964cc3d",count:5,scale:20,zone:"forest",seed:202},
+  {name:"alien tree",url:"https://mint.gg/examples/library-imports/alien-tree.glb",count:18,scale:17,zone:"forest",seed:101},
+  {name:"birch grove",url:"https://cdn.mint.gg/owned-artifacts/0ea73ab81245235514ee009ac719845f57a248a3d0fe7034afa22b83a964cc3d",count:3,scale:20,zone:"forest",seed:202},
   {name:"jungle habitat",url:"https://cdn.mint.gg/owned-artifacts/0f73c4619febcc43612294c268c208c2ac9b6200bd6f19c9cdd39b64fa7f4479",count:1,scale:30,zone:"forest",seed:303},
-  {name:"futuristic habitat",url:"https://cdn.mint.gg/owned-artifacts/b00f3949d7e5dbb2d220eabb947ba62d58f1a15b82485107acff9765502e342b",count:7,scale:74,zone:"city",seed:404},
-  {name:"tentacled fauna",url:"https://cdn.mint.gg/owned-artifacts/982d0aa4b7d2c047a280a4beb4795c69e583d6c08719f56274ad972b6c859d92",count:3,scale:8,zone:"wild",seed:505},
-  {name:"insectoid fauna",url:"https://cdn.mint.gg/owned-artifacts/b486ca2dd971919512f9d6908fe378fc92f11ac54aabc76345139396a479228f",count:3,scale:7,zone:"wild",seed:606},
+  {name:"futuristic habitat",url:"https://cdn.mint.gg/owned-artifacts/b00f3949d7e5dbb2d220eabb947ba62d58f1a15b82485107acff9765502e342b",count:4,scale:74,zone:"city",seed:404},
+  {name:"tentacled fauna",url:"https://cdn.mint.gg/owned-artifacts/982d0aa4b7d2c047a280a4beb4795c69e583d6c08719f56274ad972b6c859d92",count:2,scale:8,zone:"wild",seed:505},
+  {name:"insectoid fauna",url:"https://cdn.mint.gg/owned-artifacts/b486ca2dd971919512f9d6908fe378fc92f11ac54aabc76345139396a479228f",count:2,scale:7,zone:"wild",seed:606},
   {name:"tall alien fauna",url:"https://cdn.mint.gg/owned-artifacts/48baf0c843dd45051234350ad51ca715fc0fd6c9454b25afba747e6775735267",count:2,scale:7.5,zone:"wild",seed:707},
-  {name:"alien crystal formations",url:"https://cdn.mint.gg/owned-artifacts/189e95cca6ed97191a24ba2e38c2aaf5790806f91a52d0e63448dda8248426a4",count:13,scale:12,zone:"crystal",seed:808}
+  {name:"alien crystal formations",url:"https://cdn.mint.gg/owned-artifacts/189e95cca6ed97191a24ba2e38c2aaf5790806f91a52d0e63448dda8248426a4",count:8,scale:12,zone:"crystal",seed:808}
 ];
 
 function seeded(seed){let n=seed>>>0;return()=>{n=(n*1664525+1013904223)>>>0;return n/4294967296;};}
