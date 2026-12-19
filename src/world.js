@@ -7,6 +7,7 @@ export class OpenPlanet{
  oceanMask(x,z){const d=Math.hypot((x-850)/1080,(z-2050)/900);return 1-smooth(.68,1.08,d);}
  forestMask(x,z){return 1-smooth(850,1500,Math.hypot(x+1550,z-550));}
  desertMask(x,z){return 1-smooth(850,1550,Math.hypot(x-1850,z+1450));}
+ getBiomeAt(x,z){if(this.oceanMask(x,z)>.42)return "OCEAN";if(this.forestMask(x,z)>.42)return "MYSTIC FOREST";if(this.desertMask(x,z)>.42)return "EMBER DESERT";return "ALIEN PLAINS";}
  getHeightAt(x,z){
   let h=Math.sin(x*.00135+Math.sin(z*.0011)*1.7)*4.4+Math.sin(z*.00215+x*.0012)*2.4+Math.cos(x*.0024-z*.0014)*1.8+Math.pow(Math.max(0,Math.sin(x*.00072+z*.00091)),2)*7.5+Math.sin(Math.hypot(x-620,z+480)*.008)*1.3;
   const desert=this.desertMask(x,z);h+=desert*(Math.sin(z*.012+x*.004)*4+Math.sin(z*.025-x*.009)*1.2+5);
@@ -37,7 +38,7 @@ export class OpenPlanet{
   const ring=new THREE.Mesh(new THREE.TorusGeometry(148,5,8,90),mat(0x6a91b7,.65,.55,0x173c70,.35));ring.position.copy(moon.position);ring.rotation.x=1.22;this.scene.add(ring);
   const moon2=new THREE.Mesh(new THREE.SphereGeometry(38,18,14),mat(0x8cbbba,.9,.02,0x173b42,.25));moon2.position.set(-760,230,-1180);this.scene.add(moon2);
  }
- makeRocks(){const rand=this.random(22991),geo=new THREE.DodecahedronGeometry(1,0),rocks=new THREE.InstancedMesh(geo,mat(0x49425b,1),420),o=new THREE.Object3D();for(let i=0;i<420;i++){const x=(rand()-.5)*5900,z=(rand()-.5)*5900;if(this.oceanMask(x,z)>.35||this.forestMask(x,z)>.65)continue;const s=1.5+rand()*8;o.position.set(x,this.getHeightAt(x,z)+s*.3,z);o.rotation.set(rand()*1.4,rand()*6,rand()*1.4);o.scale.set(s,s*(.45+rand()*.5),s*(.7+rand()*.7));o.updateMatrix();rocks.setMatrixAt(i,o.matrix);}this.scene.add(rocks);}
+ makeRocks(){const rand=this.random(22991),geo=new THREE.DodecahedronGeometry(1,0),rocks=new THREE.InstancedMesh(geo,mat(0x49425b,1),420),o=new THREE.Object3D();for(let i=0;i<420;i++){const x=(rand()-.5)*5900,z=(rand()-.5)*5900;if(this.oceanMask(x,z)>.35||this.forestMask(x,z)>.65){o.position.set(0,-100,0);o.scale.setScalar(0);o.updateMatrix();rocks.setMatrixAt(i,o.matrix);continue;}const s=1.5+rand()*8;o.position.set(x,this.getHeightAt(x,z)+s*.3,z);o.rotation.set(rand()*1.4,rand()*6,rand()*1.4);o.scale.set(s,s*(.45+rand()*.5),s*(.7+rand()*.7));o.updateMatrix();rocks.setMatrixAt(i,o.matrix);}this.scene.add(rocks);}
  makeForest(){
   const rand=this.random(33881),trunkG=new THREE.CylinderGeometry(.55,.9,1,6),canopyG=new THREE.IcosahedronGeometry(1,1);
   const trunks=new THREE.InstancedMesh(trunkG,mat(0x34483b),360),crowns=new THREE.InstancedMesh(canopyG,mat(0x285d4b,.8,.02,0x103a32,.28),360),glow=new THREE.InstancedMesh(new THREE.SphereGeometry(.24,7,6),mat(0x69e6bf,.3,.1,0x32b99b,1.5),360),o=new THREE.Object3D();
