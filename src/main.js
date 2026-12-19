@@ -94,14 +94,48 @@ try {
     pauseScreen?.classList.toggle("hidden", !paused);
     input.reset();
   }
-  startButton?.addEventListener("click", () => {
-    if (running) return;
-    running = true;
+  function beginCountdown() {
+    if (running || counting) return;
+    running = true; paused = false; counting = true;
     menu?.classList.add("hidden");
-    toast("ENGINE STARTED");
-  });
+    pauseScreen?.classList.add("hidden");
+    resultScreen?.classList.add("hidden");
+    input.reset();
+    const steps = ["3","2","1","GO!"];
+    let i = 0;
+    const tick = () => {
+      if (!counting) return;
+      countdownEl.textContent = steps[i];
+      countdownEl.classList.remove("show");
+      void countdownEl.offsetWidth;
+      countdownEl.classList.add("show");
+      i++;
+      if (i < steps.length) setTimeout(tick, 760);
+      else setTimeout(() => { counting = false; toast("ENGINE STARTED · GOOD LUCK"); }, 500);
+    };
+    tick();
+  }
+  function resetRun() {
+    running = false; paused = false; counting = false; raceFinished = false;
+    condition = 100; score = 0; collisionCooldown = 0;
+    vehicle.speed = 0; vehicle.steer = 0; vehicle.slip = 0; vehicle.nitro = 100;
+    vehicle.distance = 0; vehicle.heading = 0; vehicle.velocityX = 0;
+    car.position.set(0,0,0); car.rotation.set(0,0,0);
+    world.traffic.forEach((t,i) => { t.position.set(t.userData.lane,0,-35-i*48); t.userData.nearMissed = false; });
+    if (scoreEl) scoreEl.textContent = "000000";
+    if (goalBar) goalBar.style.width = "0%";
+    if (conditionEl) conditionEl.textContent = "100%";
+    if (conditionBar) conditionBar.style.width = "100%";
+    if (countdownEl) countdownEl.textContent = "";
+    resultScreen?.classList.add("hidden");
+    beginCountdown();
+  }
+  startButton?.addEventListener("click", beginCountdown);
+  $("#restart")?.addEventListener("click", resetRun);
+  $("#playAgain")?.addEventListener("click", resetRun);
   $("#pauseBtn")?.addEventListener("click", () => { if (running) setPause(!paused); });
   $("#resume")?.addEventListener("click", () => setPause(false));
+  $("#carSelect")?.addEventListener("change", () => toast("RIDE SELECTED · START A NEW RUN"));
   $("#carSelect")?.addEventListener("change", () => toast("RIDE SELECTED · START A NEW RUN"));
   addEventListener("keydown", e => {
     if (e.code === "Escape" && running) setPause(!paused);
@@ -125,13 +159,46 @@ try {
       if (p.x < -9.1) { p.x = -9.1; vehicle.speed *= .985; }
       world.update(dt, vehicle.speed, p.x, p.z);
 
+      collisionCooldown = Math.max(0, collisionCooldown - dt);
       for (const traffic of world.traffic) {
-        if (Math.abs(traffic.position.z - p.z) < 3.1 &&
-            Math.abs(traffic.position.x - p.x) < 1.8 && vehicle.speed > 3) {
-          vehicle.speed *= .91;
-          traffic.position.z -= .4;
-          if (toastTimer <= 0) toast("TRAFFIC IMPACT");
+        const dz = Math.abs(traffic.position.z - p.z);
+        const dx = Math.abs(traffic.position.x - p.x);
+        if (dz < 3.1 && dx < 1.8 && vehicle.speed > 3 && collisionCooldown <= 0) {
+          vehicle.speed *= .72;
+          condition = Math.max(0, condition - 12);
+          collisionCooldown = 1.15;
+          traffic.position.z -= 5;
+          traffic.userData.nearMissed = true;
+          toast("COLLISION · VEHICLE DAMAGED");
+        } else if (dz >= 3.1 && dz < 6 && dx < 2.8 && vehicle.speed > 15 && !traffic.userData.nearMissed) {
+          score += 150;
+          traffic.userData.nearMissed = true;
+          toast("NEAR MISS +150");
         }
+      }
+      if (result.drifting && vehicle.speed > 22) score += Math.round(vehicle.speed * dt * 3);
+      if (result.boosting) score += Math.round(vehicle.speed * dt * 1.5);
+      score += Math.round(vehicle.speed * dt * .18);
+      if (scoreEl) scoreEl.textContent = String(score).padStart(6,"0");
+      if (conditionEl) conditionEl.textContent = Math.round(condition) + "%";
+      if (conditionBar) conditionBar.style.width = condition + "%";
+      if (goalBar) goalBar.style.width = Math.min(100, vehicle.distance / raceLength * 100) + "%";
+      if (vehicle.distance >= raceLength && !raceFinished) {
+        raceFinished = true; running = false; input.reset();
+        if (score > bestScore) {
+          bestScore = score;
+          try { localStorage.setItem("rrStreetLegendsBest", String(bestScore)); } catch {}
+          if (bestEl) bestEl.textContent = String(bestScore).padStart(6,"0");
+        }
+        if (resultSummary) resultSummary.textContent = "Distance: 1.00 KM · Score: " + score.toLocaleString() + " · Best: " + bestScore.toLocaleString();
+        $("#resultTitle").textContent = condition > 35 ? "STREET LEGEND!" : "RACE COMPLETE";
+        resultScreen?.classList.remove("hidden");
+      }
+      if (condition <= 0 && !raceFinished) {
+        raceFinished = true; running = false; input.reset();
+        if (resultSummary) resultSummary.textContent = "Your car took too much damage. Score: " + score.toLocaleString() + ". Try a cleaner run.";
+        $("#resultTitle").textContent = "CAR WRECKED";
+        resultScreen?.classList.remove("hidden");
       }
 
       const worldPoint = (x, y, z) => car.localToWorld(new THREE.Vector3(x, y, z));
