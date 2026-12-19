@@ -1,4 +1,41 @@
 import * as THREE from "three";
+import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+
+const carGLBAssets = {
+ gray: "https://cdn.mint.gg/owned-artifacts/8613efbd52c92ba1b9c577dc3845483bdc53861edad274584ec178b602b27cef",
+ red: "https://cdn.mint.gg/owned-artifacts/a48562173ee793d79703636cb0ccc623ae9b75bd3299837797fbad45f7dc6946",
+ green: "https://cdn.mint.gg/owned-artifacts/dd322a70526f19c1f472436d7f3bd9631d969debb5148809449bf6fc7a8a858e"
+};
+export function upgradeCarWithGLB(root, modelKey="gray") {
+ const url = carGLBAssets[modelKey] || carGLBAssets.gray;
+ const loader = new GLTFLoader();
+ return new Promise((resolve,reject)=>loader.load(url, gltf=>{
+   const model = gltf.scene;
+   model.rotation.y = Math.PI;
+   model.updateMatrixWorld(true);
+   let bounds = new THREE.Box3().setFromObject(model);
+   const size = bounds.getSize(new THREE.Vector3());
+   const longest = Math.max(size.x,size.z);
+   if (!Number.isFinite(longest) || longest < .01) { reject(new Error("GLB has invalid dimensions")); return; }
+   model.scale.setScalar(4.25/longest);
+   model.updateMatrixWorld(true);
+   bounds = new THREE.Box3().setFromObject(model);
+   const center = bounds.getCenter(new THREE.Vector3());
+   model.position.x -= center.x;
+   model.position.y -= bounds.min.y;
+   model.position.z -= center.z;
+   root.clear();
+   root.add(model);
+   const steeringWheel = new THREE.Group();
+   root.add(steeringWheel);
+   root.userData.wheels = [];
+   root.userData.steeringWheel = steeringWheel;
+   root.userData.glbModel = model;
+   root.userData.setPaint = ()=>{};
+   resolve(root);
+ },undefined,reject));
+}
+
 const material=(color,metalness=.2,roughness=.42)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
 export function createCar(color=0x16b9e8){
  const root=new THREE.Group(),paint=material(color,.82,.24),carbon=material(0x101820,.25,.5),rubber=material(0x080a0e),alloy=material(0x9aa9b8,.9,.22),glass=new THREE.MeshPhysicalMaterial({color:0x17344b,metalness:.45,roughness:.12,transparent:true,opacity:.88}),head=new THREE.MeshStandardMaterial({color:0xdff7ff,emissive:0x83cfff,emissiveIntensity:2}),tail=new THREE.MeshStandardMaterial({color:0xff183b,emissive:0xff0028,emissiveIntensity:1.7});
