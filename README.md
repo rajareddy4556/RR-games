@@ -7,7 +7,7 @@ https://rajareddy4556.github.io/RR-games/
 
 ## Current game features
 - Three camera views: chase, hood and cockpit.
-- Three selectable paint identities: Falcon GT, Phantom X and Shadow R.
+- Three live car liveries (cyan, red and purple) that update the body paint and underglow.
 - Touch steering, throttle, brake and nitro; keyboard support for desktop.
 - Traffic dodging, near-miss bonuses, drift and nitro score.
 - Vehicle condition and collision penalties.
