@@ -1,163 +1,172 @@
 import * as THREE from "three";
-import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
-const mat=(color,roughness=.8,metalness=.05)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
-export class CityWorld{
+
+const material=(color,roughness=.82,metalness=.08,emissive=0x000000,intensity=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity:intensity});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+export class OpenPlanet {
  constructor(scene){
-  this.scene=scene;this.roadSegments=[];this.decor=[];this.traffic=[];
-  this.makeGround();this.makeRoad();this.makeCity();this.makeStreetProps();this.makeVillageLandmark();this.makeTraffic();this.loadTrafficGLB();
+  this.scene=scene;
+  this.time=0;
+  this.size=7200;
+  this.makeTerrain();
+  this.makeSkyObjects();
+  this.makeRockFields();
+  this.makeAlienFlora();
+  this.makeLandmarks();
  }
- makeGround(){const ground=new THREE.Mesh(new THREE.PlaneGeometry(1800,1800),mat(0x17241f));ground.rotation.x=-Math.PI/2;ground.position.y=-.18;ground.receiveShadow=true;this.scene.add(ground)}
- makeRoad(){
-  const asphalt=mat(0x55534b,.98),edgeMat=mat(0x9a927e),seam=mat(0x45443e);
-  const road=new THREE.Mesh(new THREE.PlaneGeometry(22,1800),asphalt);road.rotation.x=-Math.PI/2;road.receiveShadow=true;this.scene.add(road);
-  // Subtle transverse stone joints make the route feel like a village avenue, not a modern highway.
-  for(let z=-875;z<875;z+=8){
-   const joint=new THREE.Mesh(new THREE.BoxGeometry(21.7,.018,.055),seam);joint.position.set(0,.012,z);this.scene.add(joint);this.roadSegments.push(joint);
-  }
-  for(const side of [-1,1]){
-   const curb=new THREE.Mesh(new THREE.BoxGeometry(.55,.32,1800),edgeMat);curb.position.set(side*11.25,-.02,0);this.scene.add(curb);
-   const sidewalk=new THREE.Mesh(new THREE.BoxGeometry(3.5,.22,1800),mat(0x777466));sidewalk.position.set(side*13.1,-.06,0);this.scene.add(sidewalk);
-  }
+ getHeightAt(x,z){
+  const broad=Math.sin(x*.00135+Math.sin(z*.0011)*1.7)*4.4;
+  const rolling=Math.sin(z*.00215+x*.0012)*2.4+Math.cos(x*.0024-z*.0014)*1.8;
+  const ridges=Math.pow(Math.max(0,Math.sin(x*.00072+z*.00091)),2)*7.5;
+  const crater=Math.sin(Math.hypot(x-620,z+480)*.008)*1.3;
+  return broad+rolling+ridges+crater;
  }
- makeCity(){
-  // Leaf-inspired shinobi village: compact timber homes and curved tiled roofs.
-  const plaster=[0xd9c9a8,0xe5d8bd,0xc9b99a,0xe0d0b2];
-  const timber=mat(0x493024,.86),darkTimber=mat(0x30251f,.82),roofMats=[mat(0x34464c,.72),mat(0x48585b,.72),mat(0x5b4640,.78)];
-  const windowMat=new THREE.MeshStandardMaterial({color:0xffd58a,emissive:0x8b4b17,emissiveIntensity:.32,roughness:.55});
-  const paper=mat(0xf1e6ce,.9),stone=mat(0x8b887d,.95);
-  for(const side of [-1,1])for(let i=0;i<22;i++){
-   const g=new THREE.Group(),w=9+Math.random()*5,d=9+Math.random()*5,h=7+Math.random()*4;
-   const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(plaster[Math.floor(Math.random()*plaster.length)],.92));
-   body.position.y=h/2;body.castShadow=true;body.receiveShadow=true;g.add(body);
-   // Dark timber framing, sliding paper windows and warm interiors.
-   for(const x of [-w*.42,0,w*.42]){
-    const beam=new THREE.Mesh(new THREE.BoxGeometry(.22,h,.24),timber);beam.position.set(x,h/2,d/2+.14);g.add(beam);
-   }
-   for(const y of [1.3,3.5,5.6]){
-    if(y<h-.3){const beam=new THREE.Mesh(new THREE.BoxGeometry(w,.2,.24),timber);beam.position.set(0,y,d/2+.15);g.add(beam);}
-   }
-   for(const x of [-w*.25,w*.25]){
-    const win=new THREE.Mesh(new THREE.BoxGeometry(1.45,1.65,.08),windowMat);win.position.set(x,Math.min(h-1.3,3.05),d/2+.19);g.add(win);
-    const lattice=new THREE.Mesh(new THREE.BoxGeometry(.07,1.7,.12),darkTimber);lattice.position.set(x,Math.min(h-1.3,3.05),d/2+.25);g.add(lattice);
-   }
-   // Two sloping roof planes form a recognizable Japanese tiled gable.
-   const roof=roofMats[i%roofMats.length];
-   const slopeL=new THREE.Mesh(new THREE.BoxGeometry(w*.62,.42,d*1.28),roof);slopeL.position.set(-w*.22,h+.55,0);slopeL.rotation.z=-.36;g.add(slopeL);
-   const slopeR=new THREE.Mesh(new THREE.BoxGeometry(w*.62,.42,d*1.28),roof);slopeR.position.set(w*.22,h+.55,0);slopeR.rotation.z=.36;g.add(slopeR);
-   const ridge=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,w*1.08,8),darkTimber);ridge.rotation.z=Math.PI/2;ridge.position.y=h+1.15;g.add(ridge);
-   const eave=new THREE.Mesh(new THREE.BoxGeometry(w*1.18,.22,.22),darkTimber);eave.position.set(0,h+.25,d*.68);g.add(eave);
-   // Small balcony / shop awning details.
-   if(i%4===0){const awning=new THREE.Mesh(new THREE.BoxGeometry(w*.7,.18,1.5),mat(0x9b4436));awning.position.set(0,2.45,d/2+1);g.add(awning);}
-   g.position.set(side*(27+Math.random()*22),0,-820+i*76+(Math.random()-.5)*18);
-   this.scene.add(g);this.decor.push(g);
+ makeTerrain(){
+  const segments=220;
+  const geo=new THREE.PlaneGeometry(this.size,this.size,segments,segments);
+  geo.rotateX(-Math.PI/2);
+  const pos=geo.attributes.position;
+  const colors=[];
+  const c=new THREE.Color();
+  for(let i=0;i<pos.count;i++){
+   const x=pos.getX(i),z=pos.getZ(i),h=this.getHeightAt(x,z);
+   pos.setY(i,h);
+   const grain=Math.sin(x*.035+z*.022)*.035;
+   if(h<0)c.setRGB(.19+grain,.20+grain,.29+grain);
+   else if(h<5)c.setRGB(.34+grain,.25+grain,.34+grain);
+   else if(h<10)c.setRGB(.27+grain,.22+grain,.34+grain);
+   else c.setRGB(.20+grain,.19+grain,.29+grain);
+   colors.push(c.r,c.g,c.b);
   }
-  // A few taller village inns sit behind the smaller homes.
-  for(const side of [-1,1])for(let i=0;i<5;i++){
-   const g=new THREE.Group(),body=new THREE.Mesh(new THREE.BoxGeometry(12,13,11),mat(0xcbb994));
-   body.position.y=6.5;g.add(body);
-   for(let level=0;level<3;level++){
-    const band=new THREE.Mesh(new THREE.BoxGeometry(13.4,.28,12.4),timber);band.position.y=2+level*4;g.add(band);
-    const roof=new THREE.Mesh(new THREE.ConeGeometry(9,2.6,4),roofMats[level%3]);roof.rotation.y=Math.PI/4;roof.position.y=13.7+level*1.2;g.add(roof);
-   }
-   g.position.set(side*(48+i*3),0,-760+i*165);this.scene.add(g);this.decor.push(g);
-  }
+  geo.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
+  geo.computeVertexNormals();
+  const ground=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0}));
+  ground.receiveShadow=false;
+  this.scene.add(ground);
+  const under=new THREE.Mesh(new THREE.PlaneGeometry(this.size+1000,this.size+1000),material(0x080a19,1));
+  under.rotation.x=-Math.PI/2;
+  under.position.y=-24;
+  this.scene.add(under);
  }
- makeStreetProps(){
-  const wood=mat(0x493024),lanternBody=mat(0x8e3e2e),glow=new THREE.MeshStandardMaterial({color:0xffd58a,emissive:0xff9d42,emissiveIntensity:1.15});
-  const green=[mat(0x24543d),mat(0x32684a),mat(0x52734a)];
-  const stone=mat(0x8b887d,.95);
-  // Village trees and stone planters.
-  for(let i=0;i<38;i++){
-   const side=i%2===0?-1:1,z=-800+Math.floor(i/2)*84+(Math.random()-.5)*20;
-   const tree=new THREE.Group();
-   const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.32,3.2,7),wood);trunk.position.y=1.6;tree.add(trunk);
-   for(let j=0;j<4;j++){const crown=new THREE.Mesh(new THREE.SphereGeometry(1.7-j*.16,8,6),green[(i+j)%green.length]);crown.scale.set(1.25,.62,1);crown.position.set((j%2?1:-1)*.85,3.6+Math.floor(j/2)*.65,0);tree.add(crown);}
-   const base=new THREE.Mesh(new THREE.CylinderGeometry(.8,.95,.45,8),stone);base.position.y=.22;tree.add(base);
-   tree.position.set(side*(19+Math.random()*5),0,z);this.scene.add(tree);this.decor.push(tree);
+ random(seed){let n=seed>>>0;return()=>{n=(n*1664525+1013904223)>>>0;return n/4294967296}}
+ makeSkyObjects(){
+  const starGeo=new THREE.BufferGeometry(),points=[];
+  const rand=this.random(77123);
+  for(let i=0;i<650;i++){
+   const a=rand()*Math.PI*2, y=rand()*2-1, r=Math.sqrt(1-y*y);
+   points.push(Math.cos(a)*r*1800,y*1800,Math.sin(a)*r*1800);
   }
-  // Warm paper lanterns along the village road.
-  for(let z=-790;z<820;z+=48)for(const side of [-1,1]){
-   const p=new THREE.Group(),post=new THREE.Mesh(new THREE.CylinderGeometry(.08,.12,4.8,7),wood);post.position.y=2.4;p.add(post);
-   const cap=new THREE.Mesh(new THREE.CylinderGeometry(.55,.45,.2,8),wood);cap.position.y=4.75;p.add(cap);
-   const box=new THREE.Mesh(new THREE.BoxGeometry(.78,1.05,.72),lanternBody);box.position.y=4.1;p.add(box);
-   const light=new THREE.Mesh(new THREE.BoxGeometry(.55,.8,.56),glow);light.position.y=4.1;p.add(light);
-   p.position.set(side*15.8,0,z);this.scene.add(p);this.decor.push(p);
-  }
-  // Timber shop signs with simple readable labels.
-  const labels=["RAMEN","WEAPONS","SCROLLS","TEA HOUSE","MISSION DESK","GENERAL STORE"];
-  for(let i=0;i<18;i++){
-   const side=i%2===0?-1:1,z=-770+Math.floor(i/2)*88;
-   const sign=new THREE.Group(),board=new THREE.Mesh(new THREE.BoxGeometry(3.8,1.25,.22),mat(0x8d3329));
-   board.position.y=4.4;sign.add(board);
-   const trim=new THREE.Mesh(new THREE.BoxGeometry(3.45,.08,.25),mat(0xe5c58b));trim.position.set(0,4.4,.14);sign.add(trim);
-   const post=new THREE.Mesh(new THREE.BoxGeometry(.14,4.2,.14),wood);post.position.y=2.1;sign.add(post);
-   sign.position.set(side*17.2,0,z);this.scene.add(sign);this.decor.push(sign);
-  }
+  starGeo.setAttribute("position",new THREE.Float32BufferAttribute(points,3));
+  const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xb9d7ff,size:2.2,sizeAttenuation:false}));
+  stars.position.y=250;
+  this.scene.add(stars);
+  const moonMat=material(0x9b91c9,.94,.02,0x29234f,.22);
+  const moon=new THREE.Mesh(new THREE.SphereGeometry(92,24,18),moonMat);
+  moon.position.set(540,330,-1450);
+  this.scene.add(moon);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(132,5,8,80),material(0x6a91b7,.65,.55,0x173c70,.35));
+  ring.position.copy(moon.position);ring.rotation.x=1.22;ring.rotation.y=-.2;this.scene.add(ring);
+  const smallMoon=new THREE.Mesh(new THREE.SphereGeometry(34,16,12),material(0x8cbbba,.9,.02,0x173b42,.25));
+  smallMoon.position.set(-760,210,-1180);this.scene.add(smallMoon);
  }
- makeVillageLandmark(){
-  // Large stone ridge and four abstract carved monument busts on the horizon.
-  const ridgeMat=mat(0x777b79,1),faceMat=mat(0x92948e,1),dark=mat(0x565e5d,1);
-  const ridge=new THREE.Mesh(new THREE.ConeGeometry(92,118,7),ridgeMat);
-  ridge.scale.set(1.75,1,0.48);ridge.position.set(0,47,-1040);ridge.rotation.y=.25;this.scene.add(ridge);this.decor.push(ridge);
+ makeRockFields(){
+  const rand=this.random(22991);
+  const rockGeo=new THREE.DodecahedronGeometry(1,0);
+  const rockMat=material(0x4a405b,1,.04);
+  const rocks=new THREE.InstancedMesh(rockGeo,rockMat,260);
+  const dummy=new THREE.Object3D();
+  for(let i=0;i<260;i++){
+   const x=(rand()-.5)*5700,z=(rand()-.5)*5700;
+   const s=1.2+rand()*7;
+   dummy.position.set(x,this.getHeightAt(x,z)+s*.38,z);
+   dummy.rotation.set(rand()*1.4,rand()*Math.PI,rand()*1.4);
+   dummy.scale.set(s*(.7+rand()*.7),s*(.45+rand()*.5),s*(.7+rand()*.7));
+   dummy.updateMatrix();rocks.setMatrixAt(i,dummy.matrix);
+  }
+  this.scene.add(rocks);
+  const shardGeo=new THREE.ConeGeometry(1,1,5,1);
+  const shardMat=material(0x50d9df,.24,.48,0x1c9eae,1.6);
+  const shards=new THREE.InstancedMesh(shardGeo,shardMat,92);
+  for(let i=0;i<92;i++){
+   const x=(rand()-.5)*5300,z=(rand()-.5)*5300;
+   const h=5+rand()*23;
+   dummy.position.set(x,this.getHeightAt(x,z)+h*.5,z);
+   dummy.rotation.set((rand()-.5)*.28,rand()*Math.PI,(rand()-.5)*.28);
+   dummy.scale.set(.8+rand()*2,h,.8+rand()*2);
+   dummy.updateMatrix();shards.setMatrixAt(i,dummy.matrix);
+   if(shards.setColorAt)shards.setColorAt(i,new THREE.Color().setHSL(.47+rand()*.12,.72,.48));
+  }
+  this.scene.add(shards);
+ }
+ makeAlienFlora(){
+  const rand=this.random(48115);
+  const stemGeo=new THREE.CylinderGeometry(.12,.3,3.8,5);
+  const stemMat=material(0x3a6970,.9,.05);
+  const stems=new THREE.InstancedMesh(stemGeo,stemMat,105);
+  const bulbGeo=new THREE.SphereGeometry(1,8,6);
+  const bulbMat=material(0x9a4eb8,.5,.08,0x6d2a9a,.8);
+  const bulbs=new THREE.InstancedMesh(bulbGeo,bulbMat,105);
+  const dummy=new THREE.Object3D();
+  for(let i=0;i<105;i++){
+   const x=(rand()-.5)*5400,z=(rand()-.5)*5400,h=this.getHeightAt(x,z);
+   const tall=2+rand()*6;
+   dummy.position.set(x,h+tall/2,z);dummy.rotation.set(0,rand()*Math.PI,0);dummy.scale.set(1,tall/3.8,1);dummy.updateMatrix();stems.setMatrixAt(i,dummy.matrix);
+   dummy.position.set(x,h+tall,z);dummy.scale.set(1.2+rand()*1.5,.8+rand(),1.2+rand()*1.5);dummy.updateMatrix();bulbs.setMatrixAt(i,dummy.matrix);
+  }
+  this.scene.add(stems,bulbs);
+ }
+ makeLandmarks(){
+  const cyan=material(0x39d9e8,.22,.65,0x18a6c8,2.1);
+  const violet=material(0x8a5ed1,.3,.55,0x4d2399,1.2);
+  const dark=material(0x27283d,.9,.18);
+  // Enormous ancient gateway visible across the open plain.
+  const gate=new THREE.Group();
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(34,3.8,12,96),cyan);
+  ring.position.y=38;gate.add(ring);
+  for(const x of [-37,37]){
+   const pillar=new THREE.Mesh(new THREE.CylinderGeometry(4.2,6,58,7),dark);
+   pillar.position.set(x,27,0);gate.add(pillar);
+   const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(7,1),violet);
+   crown.position.set(x,59,0);gate.add(crown);
+  }
+  gate.position.set(0,this.getHeightAt(0,-360),-360);
+  this.scene.add(gate);
+  // Crystal mountain: a cluster of giant luminous shards.
+  const mountain=new THREE.Group();
+  for(let i=0;i<13;i++){
+   const h=24+(i%5)*13;
+   const crystal=new THREE.Mesh(new THREE.ConeGeometry(5+(i%3)*2,h,6),i%3===0?violet:cyan);
+   crystal.position.set((i-6)*8,h/2,Math.sin(i*1.7)*10);
+   crystal.rotation.z=(i%2?-.12:.12);
+   mountain.add(crystal);
+  }
+  mountain.position.set(280,this.getHeightAt(280,-780),-780);
+  this.scene.add(mountain);
+  // Fallen alien ship on a distant ridge.
+  const wreck=new THREE.Group();
+  const hull=new THREE.Mesh(new THREE.CapsuleGeometry(8,36,5,10),dark);
+  hull.rotation.z=Math.PI/2;hull.position.y=8;wreck.add(hull);
+  const core=new THREE.Mesh(new THREE.SphereGeometry(7,16,12),violet);
+  core.position.y=11;wreck.add(core);
   for(let i=0;i<4;i++){
-   const x=(i-1.5)*43,y=53+(i%2)*9,z=-1000;
-   const head=new THREE.Group();
-   const cranium=new THREE.Mesh(new THREE.SphereGeometry(15,12,9),faceMat);cranium.scale.set(1,.9,.42);head.add(cranium);
-   const jaw=new THREE.Mesh(new THREE.BoxGeometry(20,10,10),faceMat);jaw.position.set(0,-9,1);head.add(jaw);
-   const brow=new THREE.Mesh(new THREE.BoxGeometry(19,2.8,2.5),dark);brow.position.set(0,3,6);head.add(brow);
-   for(const eyeX of [-5,5]){const eye=new THREE.Mesh(new THREE.SphereGeometry(1.35,8,6),dark);eye.position.set(eyeX,0,7);head.add(eye);}
-   const nose=new THREE.Mesh(new THREE.ConeGeometry(2.1,6,5),faceMat);nose.position.set(0,-3,7);nose.rotation.x=Math.PI/2;head.add(nose);
-   head.position.set(x,y,z);head.rotation.y=(i-1.5)*-.08;this.scene.add(head);this.decor.push(head);
+   const fin=new THREE.Mesh(new THREE.BoxGeometry(18,1.2,8),dark);
+   fin.position.set((i-1.5)*12,5,(i%2?1:-1)*8);fin.rotation.z=(i-1.5)*.08;wreck.add(fin);
   }
-  // Main village gate: two red pillars and a heavy curved crossbeam.
-  const gate=new THREE.Group(),red=mat(0x9e3c2d),black=mat(0x342a27),gold=mat(0xd4ae70);
-  for(const x of [-8,8]){const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.65,.85,10,10),red);pillar.position.set(x,5,-34);gate.add(pillar);const foot=new THREE.Mesh(new THREE.BoxGeometry(2.2,.65,2.2),black);foot.position.set(x,.35,-34);gate.add(foot);}
-  const beam=new THREE.Mesh(new THREE.BoxGeometry(19,1.25,1.5),black);beam.position.set(0,10.2,-34);gate.add(beam);
-  const cap=new THREE.Mesh(new THREE.BoxGeometry(22,.65,2.2),red);cap.position.set(0,11,-34);gate.add(cap);
-  const plaque=new THREE.Mesh(new THREE.BoxGeometry(5,1.8,.28),gold);plaque.position.set(0,9.7,-33.1);gate.add(plaque);
-  gate.position.z=0;this.scene.add(gate);this.decor.push(gate);
+  wreck.position.set(-420,this.getHeightAt(-420,-1120),-1120);
+  wreck.rotation.y=.45;this.scene.add(wreck);
+  // A ringed stone basin with a luminous pool.
+  const basin=new THREE.Group();
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(46,5,8,72),dark);rim.rotation.x=Math.PI/2;rim.position.y=1;basin.add(rim);
+  const pool=new THREE.Mesh(new THREE.CircleGeometry(40,48),material(0x168eaa,.2,.2,0x087fbd,1.3));
+  pool.rotation.x=-Math.PI/2;pool.position.y=.1;basin.add(pool);
+  basin.position.set(690,this.getHeightAt(690,360),360);this.scene.add(basin);
+  this.landmarkLights=[];
+  for(const p of [gate,mountain,wreck,basin])this.landmarkLights.push(p);
  }
- makeTraffic(){
-  const colors=[0xd74e42,0xe1b84d,0x527fa5,0x9c9fa4,0x438d69,0x9b78b7];
-  for(let i=0;i<10;i++){
-   const group=new THREE.Group(),paint=mat(colors[i%colors.length],.3,.65),dark=mat(0x15202a,.2,.3),tire=mat(0x090b0e);
-   const body=new THREE.Mesh(new THREE.BoxGeometry(1.85,.65,3.8),paint);body.position.y=.65;group.add(body);
-   const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.55,.65,1.65),dark);cabin.position.set(0,1.22,.05);group.add(cabin);
-   for(const x of [-.95,.95])for(const z of [-1.2,1.2]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.22,12),tire);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.37,z);group.add(wheel)}
-   const lane=[-7.5,-2.5,2.5,7.5][i%4];group.position.set(lane,0,-35-i*48);group.userData={lane,speed:18+Math.random()*16};this.scene.add(group);this.traffic.push(group);
-  }
- }
-
- loadTrafficGLB(){
-  const url="https://cdn.mint.gg/owned-artifacts/dd322a70526f19c1f472436d7f3bd9631d969debb5148809449bf6fc7a8a858e";
-  new GLTFLoader().load(url,gltf=>{
-   const source=gltf.scene;
-   source.rotation.y=Math.PI;
-   source.updateMatrixWorld(true);
-   const initial=new THREE.Box3().setFromObject(source);
-   const size=initial.getSize(new THREE.Vector3());
-   const scale=3.55/Math.max(size.x,size.z);
-   source.scale.setScalar(scale);
-   source.updateMatrixWorld(true);
-   const bounds=new THREE.Box3().setFromObject(source);
-   const center=bounds.getCenter(new THREE.Vector3());
-   source.position.set(-center.x,-bounds.min.y,-center.z);
-   for(const traffic of this.traffic){
-    const model=source.clone(true);
-    model.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});
-    traffic.clear();
-    traffic.add(model);
-   }
-  },undefined,error=>console.warn("Traffic GLB unavailable; using fallback traffic",error));
- }
-
- update(dt,playerSpeed,playerX,playerZ){
-  for(const d of this.roadSegments){d.position.z+=playerSpeed*dt;if(d.position.z>15)d.position.z-=1700}
-  for(const d of this.decor){d.position.z+=playerSpeed*dt;if(d.position.z>45)d.position.z-=1700}
-  for(const car of this.traffic){
-   car.position.z+=(playerSpeed-car.userData.speed)*dt;
-   if(car.position.z>24){car.position.z=-420-Math.random()*220;car.userData.speed=18+Math.random()*16;car.userData.nearMissed=false}
-   if(car.position.z<-680)car.position.z=-420;
-  }
+ update(dt){
+  this.time+=dt;
+  // Slowly pulse the alien gateway's glow without adding expensive lights.
+  const gate=this.landmarkLights?.[0];
+  if(gate)gate.rotation.y=Math.sin(this.time*.12)*.035;
  }
 }
