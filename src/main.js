@@ -106,6 +106,7 @@ try {
     let i = 0;
     const tick = () => {
       if (!counting) return;
+      if (!countdownEl) { counting = false; return; }
       countdownEl.textContent = steps[i];
       countdownEl.classList.remove("show");
       void countdownEl.offsetWidth;
@@ -138,8 +139,12 @@ try {
   $("#resume")?.addEventListener("click", () => setPause(false));
   $("#carSelect")?.addEventListener("change", e => {
     const select = e.currentTarget;
+    const requestedModel = select.value;
     select.disabled = true;
-    upgradeCarWithGLB(car, select.value).then(()=>toast("3D CAR MODEL LOADED")).catch(error=>{console.warn("Selected GLB failed",error);toast("MODEL LOAD FAILED · KEEPING CURRENT CAR");}).finally(()=>{select.disabled=false;});
+    upgradeCarWithGLB(car, requestedModel)
+      .then(()=>toast("3D CAR MODEL LOADED"))
+      .catch(error=>{console.warn("Selected GLB failed; keeping current car",error);toast("MODEL LOAD FAILED · KEEPING CURRENT CAR");})
+      .finally(()=>{select.disabled=false;});
   });
   addEventListener("keydown", e => {
     if (e.code === "Escape" && running) setPause(!paused);
