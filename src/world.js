@@ -151,7 +151,9 @@ export class OpenPlanet{
  update(dt,carX=0,carZ=0){
   this.time+=dt;this.weatherTime+=dt;
   if(this.weatherTime>48){this.weatherTime=0;this.weatherIndex=(this.weatherIndex+1)%this.weatherNames.length;this.applyWeather();}
-  if(this.gate)this.gate.rotation.y=Math.sin(this.time*.12)*.035;\n  if(this.citadel){this.citadel.rotation.y=Math.sin(this.time*.045)*.018;}\n  for(const animal of this.creatures||[]){const t=this.time*animal.speed+animal.phase,x=animal.baseX+Math.cos(t)*animal.radius,z=animal.baseZ+Math.sin(t*.72)*animal.radius;animal.group.position.set(x,this.getHeightAt(x,z)+Math.abs(Math.sin(t*5))*.45*animal.sz,z);animal.group.rotation.y=Math.atan2(-Math.cos(t*.72)*.72,-Math.sin(t))*-1;for(let i=0;i<animal.legs.length;i++)animal.legs[i].rotation.x=Math.sin(t*6+(i%2)*Math.PI)*.45;}
+  if(this.gate)this.gate.rotation.y=Math.sin(this.time*.12)*.035;
+  if(this.citadel){this.citadel.rotation.y=Math.sin(this.time*.045)*.018;}
+  for(const animal of this.creatures||[]){const t=this.time*animal.speed+animal.phase,x=animal.baseX+Math.cos(t)*animal.radius,z=animal.baseZ+Math.sin(t*.72)*animal.radius;animal.group.position.set(x,this.getHeightAt(x,z)+Math.abs(Math.sin(t*5))*.45*animal.sz,z);animal.group.rotation.y=Math.atan2(-Math.cos(t*.72)*.72,-Math.sin(t))*-1;for(let i=0;i<animal.legs.length;i++)animal.legs[i].rotation.x=Math.sin(t*6+(i%2)*Math.PI)*.45;}
   if(this.water){this.waveTime+=dt;const p=this.water.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=this.waterBase[i*3],z=this.waterBase[i*3+2];p.setY(i,Math.sin(x*34+this.waveTime*1.5)*.003+Math.cos(z*27+this.waveTime)*.003);}p.needsUpdate=true;this.water.geometry.computeVertexNormals();}
   if(this.rain.visible){const p=this.weatherGeo.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i)+carX,y=p.getY(i),z=p.getZ(i)+carZ;y-=dt*75;if(y<0)y=80;p.setXYZ(i,x-carX,y,z-carZ);}p.needsUpdate=true;this.rain.position.set(carX,0,carZ);}
  }
