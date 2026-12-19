@@ -91,7 +91,7 @@ try{
    p.x=THREE.MathUtils.clamp(p.x,-3450,3450);
    p.z=THREE.MathUtils.clamp(p.z,-3450,3450);
    p.y=world.getHeightAt(p.x,p.z)+.08;
-   world.update(dt,p.x,p.z);if(weatherEl)weatherEl.textContent="WEATHER · "+world.weatherLabel;
+   world.update(dt,p.x,p.z);if(weatherEl)weatherEl.textContent=world.getBiomeAt(p.x,p.z)+" · "+world.weatherLabel;
    const worldPoint=(x,y,z)=>car.localToWorld(new THREE.Vector3(x,y,z));
    if(cameraMode==="cockpit"){
     camera.position.copy(worldPoint(0,1.48,.48));
