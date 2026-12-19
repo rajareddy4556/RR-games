@@ -25,7 +25,7 @@ try{
  const scene=new THREE.Scene();
  scene.background=new THREE.Color(0x090b20);
  scene.fog=new THREE.FogExp2(0x090b20,.00022);
- const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,2600);
+ const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,4800);
  camera.position.set(0,6,13);
  let renderer;
  try{renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:"high-performance",stencil:false,failIfMajorPerformanceCaveat:false});}
