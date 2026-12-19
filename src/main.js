@@ -36,7 +36,9 @@ scene.add(car);
 const vehicle=new VehicleController(car);
 const input=new InputController();
 
-let running=false,paused=false,last=performance.now(),toastTimer=0;
+let running=false,paused=false,last=performance.now(),toastTimer=0,cameraMode="chase";
+const cameraButtons=[...document.querySelectorAll("#cameraModes button")];
+cameraButtons.forEach(btn=>btn.addEventListener("click",()=>{cameraMode=btn.dataset.view;cameraButtons.forEach(b=>b.classList.toggle("active",b===btn));toast(cameraMode.toUpperCase()+" VIEW")}));
 const speedEl=document.querySelector("#speed");
 const distanceEl=document.querySelector("#distance");
 const nitroEl=document.querySelector("#nitro");
@@ -68,13 +70,21 @@ function animate(now){
     if(toastTimer<=0)toast("TRAFFIC IMPACT");
    }
   }
-  // Camera follows with speed-sensitive distance and gentle steering lag.
-  const desiredX=p.x*.62;
-  camera.position.x=THREE.MathUtils.damp(camera.position.x,desiredX,3.5,dt);
-  camera.position.y=THREE.MathUtils.damp(camera.position.y,5.1+vehicle.speed*.012,3,dt);
-  camera.position.z=THREE.MathUtils.damp(camera.position.z,p.z+11.5+vehicle.speed*.045,3.2,dt);
-  camera.lookAt(p.x*.3,1.0,p.z-12);
-  camera.fov=THREE.MathUtils.damp(camera.fov,result.boosting?73:66,3.5,dt);
+  // Selectable chase, hood and first-person driver's cockpit camera rigs.
+  const worldPoint=(x,y,z)=>car.localToWorld(new THREE.Vector3(x,y,z));
+  if(cameraMode==="cockpit"){
+   const eye=worldPoint(0,1.48,.48),look=worldPoint(0,1.38,-22);
+   camera.position.copy(eye);camera.lookAt(look);
+   camera.fov=THREE.MathUtils.damp(camera.fov,78,4,dt);
+  }else if(cameraMode==="hood"){
+   const eye=worldPoint(0,1.42,-1.48),look=worldPoint(0,1.2,-24);
+   camera.position.lerp(eye,1-Math.exp(-9*dt));camera.lookAt(look);
+   camera.fov=THREE.MathUtils.damp(camera.fov,72,4,dt);
+  }else{
+   const eye=worldPoint(0,5.1+vehicle.speed*.012,11.5+vehicle.speed*.045),look=worldPoint(0,1,-12);
+   camera.position.lerp(eye,1-Math.exp(-3.5*dt));camera.lookAt(look);
+   camera.fov=THREE.MathUtils.damp(camera.fov,result.boosting?73:66,3.5,dt);
+  }
   camera.updateProjectionMatrix();
   speedEl.textContent=String(Math.round(vehicle.speed*3.6)).padStart(3,"0");
   distanceEl.textContent=vehicle.distance.toFixed(2);
