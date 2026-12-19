@@ -2,8 +2,8 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 
-// Verified CC0 GLBs from Mint. Models are fetched once, then cloned
-// their scene graph so the browser does not download one copy per placement.
+// Verified CC0 GLBs from Mint. Each source is fetched once; cloned scenes
+// share the source geometry and materials to reduce network and memory cost.
 const ASSETS = [
   {name:"alien tree",url:"https://mint.gg/examples/library-imports/alien-tree.glb",count:18,scale:17,zone:"forest",seed:101},
   {name:"birch grove",url:"https://cdn.mint.gg/owned-artifacts/0ea73ab81245235514ee009ac719845f57a248a3d0fe7034afa22b83a964cc3d",count:3,scale:20,zone:"forest",seed:202},
