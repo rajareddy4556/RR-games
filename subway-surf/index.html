@@ -38,6 +38,19 @@ function group(parent,x=0,y=0,z=0){const g=new THREE.Group();g.position.set(x,y,
 box(scene,0,-.65,0,230,1.2,230,M.grass);
 box(scene,0,-.02,0,14,.16,230,M.road);box(scene,0,-.01,0,230,.16,14,M.road);
 for(let n=-108;n<=108;n+=14){box(scene,0,.08,n,.18,.025,4,M.line);box(scene,n,.08,0,4,.025,.18,M.line)}
+// Street furniture, crossings and landscaped details.
+const metal=mat(0x536b7b),lampGlow=mat(0xffefb0),flowerMats=[mat(0xff6f91),mat(0xffd34e),mat(0xffffff),mat(0x9b8cff)];
+function streetLamp(x,z){const g=group(scene,x,0,z);cylinder(g,0,2.4,0,.11,4.8,metal);let arm=box(g,.45,4.55,0,1,.12,.12,metal);cylinder(g,.9,4.35,0,.36,.22,lampGlow);return g}
+for(let z=-96;z<=96;z+=32){streetLamp(-9,z);streetLamp(9,z)}
+for(let x=-96;x<=96;x+=32){streetLamp(x,-9);streetLamp(x,9)}
+function bench(x,z,rot=0){const g=group(scene,x,0,z);g.rotation.y=rot;box(g,0,.55,0,2.5,.18,.7,mat(0x9a633b));for(let xx of [-.95,.95]){box(g,xx,.28,0,.16,.55,.55,metal);box(g,xx,.9,-.27,.16,.8,.14,mat(0x9a633b))}}
+bench(-25,-26,.4);bench(-44,-31,-.3);bench(4,18,Math.PI/2);bench(66,20,Math.PI/2);
+function flowerPatch(x,z){for(let i=0;i<5;i++){let px=x+(Math.random()-.5)*2.6,pz=z+(Math.random()-.5)*2.6;cylinder(scene,px,.18,pz,.07,.36,mat(0x398d48),7);sphere(scene,px,.4,pz,.16,flowerMats[i%flowerMats.length])}}
+for(let i=0;i<24;i++)flowerPatch(-34+(Math.random()-.5)*28,-32+(Math.random()-.5)*28);
+function crossingZ(z){for(let i=0;i<7;i++)box(scene,-4.5+i*1.5,.09,z, .72,.035,5.2,M.white)}
+function crossingX(x){for(let i=0;i<7;i++)box(scene,x,.09,-4.5+i*1.5,5.2,.035,.72,M.white)}
+crossingZ(-8);crossingZ(8);crossingX(-8);crossingX(8);
+
 // pavements and town square
 for(let x=-90;x<=90;x+=28)for(let z=-90;z<=90;z+=28){if(Math.abs(x)<14||Math.abs(z)<14)continue;box(scene,x,.015,z,22,.12,22,M.path)}
 box(scene,0,.02,0,30,.18,30,mat(0xf5dfa9));box(scene,0,.13,0,5,.08,5,mat(0xffd45f));
