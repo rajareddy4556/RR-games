@@ -8,15 +8,43 @@ export function createCar(color=0x16b9e8){
  add(new THREE.BoxGeometry(1.88,.18,1.08),paint,0,.98,1.56);
  add(new THREE.BoxGeometry(1.55,.68,1.9),glass,0,1.28,.05);
  add(new THREE.BoxGeometry(1.72,.12,1.24),carbon,0,1.66,.05);
+ // Aerodynamic front fascia, side skirts and rear diffuser.
+ add(new THREE.BoxGeometry(1.42,.22,.12),carbon,0,.55,-2.2);
+ add(new THREE.BoxGeometry(.92,.16,.08),material(0x273541,.6,.35),0,.69,-2.24);
+ add(new THREE.BoxGeometry(2.12,.16,3.25),carbon,0,.43,0);
+ for (const x of [-1.02,1.02]) {
+   add(new THREE.BoxGeometry(.12,.22,2.65),carbon,x,.48,0);
+   add(new THREE.BoxGeometry(.14,.12,1.25),paint,x*1.03,.77,-1.35);
+   add(new THREE.BoxGeometry(.12,.12,1.25),paint,x*1.03,.77,1.35);
+ }
  add(new THREE.BoxGeometry(2.16,.12,.25),carbon,0,.92,-2.12);
  add(new THREE.BoxGeometry(1.86,.12,.32),paint,0,1.18,-2.19);
+ add(new THREE.BoxGeometry(1.62,.1,.22),carbon,0,.48,2.18);
+ // Rear wing with raised supports.
+ for (const x of [-.66,.66]) add(new THREE.BoxGeometry(.08,.38,.09),carbon,x,1.48,1.88);
+ add(new THREE.BoxGeometry(2.05,.1,.42),carbon,0,1.68,1.9);
+ // Side mirrors and low-poly exhaust outlets.
+ for (const x of [-1,1]) {
+   add(new THREE.BoxGeometry(.25,.13,.24),carbon,x*1.13,1.25,-.92);
+   add(new THREE.BoxGeometry(.16,.12,.18),alloy,x*.68,.48,2.22);
+ }
+ const grille=add(new THREE.BoxGeometry(.78,.2,.035),carbon,0,.73,-2.255);
+ grille.material=material(0x070c12,.3,.7);
+ // Hood creases and subtle roof detail.
+ for (const x of [-.58,.58]) add(new THREE.BoxGeometry(.035,.018,1.05),alloy,x,.97,-1.55);
+ add(new THREE.BoxGeometry(.55,.055,.42),carbon,0,1.79,.05);
  for(const x of [-.76,.76]){add(new THREE.BoxGeometry(.34,.13,.07),head,x,.79,-2.18);add(new THREE.BoxGeometry(.34,.13,.07),tail,x,.79,2.18);add(new THREE.BoxGeometry(.12,.12,.4),carbon,x*1.35,.9,-.1)}
  const wheels=[];
  for(const x of [-1.06,1.06])for(const z of [-1.42,1.42]){
   const pivot=new THREE.Group();pivot.position.set(x,.46,z);root.add(pivot);
   const tire=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.28,20),rubber);tire.rotation.z=Math.PI/2;tire.castShadow=true;pivot.add(tire);
   const rim=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.295,18),alloy);rim.rotation.z=Math.PI/2;pivot.add(rim);
-  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.31,12),carbon);hub.rotation.z=Math.PI/2;pivot.add(hub);wheels.push({pivot,front:z<0});
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.31,12),carbon);hub.rotation.z=Math.PI/2;pivot.add(hub);
+  for(let spoke=0;spoke<5;spoke++){
+    const bar=new THREE.Mesh(new THREE.BoxGeometry(.055,.34,.055),alloy);
+    bar.rotation.z=spoke*Math.PI/5;bar.position.x=.151*Math.cos(spoke*Math.PI/5);bar.position.y=.151*Math.sin(spoke*Math.PI/5);pivot.add(bar);
+  }
+  wheels.push({pivot,front:z<0});
  }
  // Driver-facing cockpit details visible in first-person camera mode.
  const dashMat=material(0x101820,.35,.42),screenMat=new THREE.MeshStandardMaterial({color:0x42d9ff,emissive:0x087fa8,emissiveIntensity:1.6}),seatMat=material(0x111820,.12,.72);
