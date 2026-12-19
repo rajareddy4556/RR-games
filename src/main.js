@@ -61,13 +61,23 @@ try {
   scene.add(sun);
 
   const world = new CityWorld(scene);
-  const car = createCar(0x13bce8);
+  const selectedColor = Number.parseInt($("#carSelect")?.value || "13bce8", 16);
+  const car = createCar(selectedColor);
   car.position.set(0, 0, 0);
   scene.add(car);
   const vehicle = new VehicleController(car);
   const input = new InputController();
 
-  let running = false, paused = false, last = performance.now(), cameraMode = "chase";
+  let running = false, paused = false, counting = false, last = performance.now(), cameraMode = "chase";
+  const raceLength = 1;
+  let condition = 100, score = 0, collisionCooldown = 0, raceFinished = false;
+  let bestScore = 0;
+  try { bestScore = Number(localStorage.getItem("rrStreetLegendsBest") || 0); } catch {}
+  const scoreEl = $("#score"), bestEl = $("#best"), goalBar = $("#goalbar");
+  const conditionEl = $("#condition"), conditionBar = $("#conditionbar");
+  const countdownEl = $("#countdown"), resultScreen = $("#result");
+  const resultSummary = $("#resultSummary");
+  if (bestEl) bestEl.textContent = String(bestScore).padStart(6,"0");
   const cameraButtons = [...document.querySelectorAll("#cameraModes button")];
   cameraButtons.forEach(btn => btn.addEventListener("click", () => {
     cameraMode = btn.dataset.view || "chase";
@@ -92,6 +102,7 @@ try {
   });
   $("#pauseBtn")?.addEventListener("click", () => { if (running) setPause(!paused); });
   $("#resume")?.addEventListener("click", () => setPause(false));
+  $("#carSelect")?.addEventListener("change", () => toast("RIDE SELECTED · START A NEW RUN"));
   addEventListener("keydown", e => {
     if (e.code === "Escape" && running) setPause(!paused);
   });
@@ -107,7 +118,7 @@ try {
     const dt = Math.min(Math.max((now - last) / 1000, 0), .04);
     last = now;
 
-    if (running && !paused) {
+    if (running && !paused && !counting) {
       const result = vehicle.update(input.state, dt);
       const p = car.position;
       if (p.x > 9.1) { p.x = 9.1; vehicle.speed *= .985; }
