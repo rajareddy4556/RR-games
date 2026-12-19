@@ -97,6 +97,7 @@ const legs=[];for(const x of [-.23,.23]){let l=cylinder(player,x,.48,0,.19,.78,p
 // friendly critters and wandering townspeople
 function animal(x,z,type){const g=group(scene,x,0,z),fur=mat(type==='bunny'?0xf4eee2:type==='fox'?0xe98745:0xffd66c);sphere(g,0,.48,0,.42,fur).scale.set(1,.8,1);sphere(g,0,.92,.08,.28,fur);for(let s of [-1,1]){sphere(g,s*.17,.98,.31,.045,mat(0x222222));if(type==='bunny'){let ear=sphere(g,s*.13,1.35,.04,.13,fur);ear.scale.set(.65,2, .6)}}if(type==='fox')sphere(g,0,.42,-.48,.24,fur);return g}
 const critters=[animal(-38,-28,'bunny'),animal(78,20,'fox'),animal(-52,34,'bunny'),animal(32,52,'fox'),animal(92,-45,'bunny')];
+if(Array.isArray(saved.petRewarded))critters.forEach((a,i)=>a.userData.rewarded=!!saved.petRewarded[i]);
 function npc(x,z,shirtColor,name){const g=group(scene,x,0,z);sphere(g,0,1.3,0,.43,mat(shirtColor)).scale.set(.75,1.05,.6);sphere(g,0,2.15,0,.39,skin);sphere(g,0,2.4,-.04,.4,hairmat).scale.set(1,.5,1);g.userData={name,homeX:x,homeZ:z,phase:Math.random()*6};return g}
 const people=[npc(5,5,0xff8b68,'Mia'),npc(-8,8,0x9c83ed,'Leo'),npc(-24,25,0x53b8a1,'Ari'),npc(22,-18,0xffc34d,'Sam'),npc(83,8,0x8a9fea,'Niko')];
 // Friendly electric buggy and low-speed town traffic
@@ -118,9 +119,9 @@ if(Array.isArray(saved.got))collectibles.forEach((c,i)=>{if(saved.got[i]){c.got=
 // clouds and birds
 const clouds=[];for(let i=0;i<9;i++){let g=group(scene,(Math.random()-.5)*180,27+Math.random()*9,(Math.random()-.5)*180);for(let j=0;j<4;j++)sphere(g,(j-1.5)*1.5,Math.random()*.6,0,1.6,mat(0xffffff));clouds.push(g)}
 // controls and game state
-let count=0,coins=0,playing=false,paused=false,modalActive=false,vy=0,onGround=true,moveX=0,moveY=0,camYaw=0,camPitch=.16,runMode=false,lookId=null,lookX=0,lookY=0,joyPointer=null,clock=0,dayTime=.18,insideBuilding=null,insideRoom=null,cameraMode=0,weatherMode=0,rain=null,rainGeo=null,rainVel=[],vehicleMounted=false;
+let count=0,coins=0,playing=false,paused=false,modalActive=false,vy=0,onGround=true,moveX=0,moveY=0,camYaw=0,camPitch=.16,runMode=false,lookId=null,lookX=0,lookY=0,joyPointer=null,clock=0,dayTime=.18,insideBuilding=null,insideRoom=null,cameraMode=0,weatherMode=0,rain=null,rainGeo=null,rainVel=[],vehicleMounted=false,companion=null;
 let saved={};try{saved=JSON.parse(localStorage.getItem('rrHappyCitySave')||'{}')}catch(e){}count=saved.stars||0;coins=saved.coins||0;$('stars').textContent=count;$('coins').textContent=coins;
-function save(){try{localStorage.setItem('rrHappyCitySave',JSON.stringify({stars:count,coins,visited:saved.visited||[],goal:goalIndex,got:collectibles.map(c=>c.got),quest:questStage,questStartStars}))}catch(e){}}
+function save(){try{localStorage.setItem('rrHappyCitySave',JSON.stringify({stars:count,coins,visited:saved.visited||[],goal:goalIndex,got:collectibles.map(c=>c.got),quest:questStage,questStartStars,petRewarded:critters.map(a=>!!a.userData.rewarded)}))}catch(e){}}
 function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.opacity=0,1400)}
 function modal(title,text,buttons){modalActive=true;$('modalTitle').textContent=title;$('modalText').textContent=text;$('modalButtons').innerHTML='';for(const b of buttons){let el=document.createElement('button');el.textContent=b.label;el.className=b.primary?'primary':'';el.style.width='auto';el.style.height='auto';el.style.borderRadius='14px';el.style.padding='10px 15px';el.onclick=()=>{ $('modal').hidden=true;modalActive=false;b.action&&b.action()};$('modalButtons').appendChild(el)}$('modal').hidden=false}
 $('start').onclick=()=>{$('menu').hidden=true;playing=true;toast('Welcome! Find the town square ⭐')};
@@ -167,7 +168,7 @@ function interact(){if(!playing||paused||modalActive)return;if(vehicleMounted){v
  let friend=null;for(const p of people){let d=p.position.distanceTo(player.position);if(d<4&&d<dist){dist=d;friend=p}}
  if(friend){talkFriend(friend);return}
  let pet=null;for(const a of critters){let d=a.position.distanceTo(player.position);if(d<4&&d<dist){dist=d;pet=a}}
- if(pet){toast('A friendly animal says hello! 🐾');coins+=2;$('coins').textContent=coins;save();return}
+ if(pet){if(companion===pet){companion=null;toast('Your animal friend is exploring on its own.')}else{companion=pet;toast('You made a new animal friend! It will follow you. 🐾');if(!pet.userData.rewarded){pet.userData.rewarded=true;coins+=2;$('coins').textContent=coins;save()}}return}
  if(Math.hypot(player.position.x+4,player.position.z+4)<5){modal('Town fountain','Make a wish! You found the heart of Happy City.',[{label:'Make a wish ⭐',primary:true,action:()=>{coins+=5;$('coins').textContent=coins;save();toast('+5 bonus coins!')}}]);return}
  toast('Nothing nearby. Explore and find a friend!')}
 $('interact').onclick=interact;
@@ -186,7 +187,7 @@ let last=performance.now();function loop(now){requestAnimationFrame(loop);let dt
  let gait=Math.sin(now*(runMode?.022:.015));torso.position.y=1.3+Math.abs(gait)*.06*(dir.lengthSq()>.01?1:0);legs.forEach((l,i)=>{l.rotation.x=dir.lengthSq()>.01?gait*(i?1:-1)*.45:0});arms.forEach((a,i)=>{a.rotation.x=dir.lengthSq()>.01?-gait*(i?1:-1)*.4:0});
  for(const c of collectibles){if(c.got)continue;c.mesh.rotation.y+=dt*1.7;c.mesh.position.y=c.base+Math.sin(clock*2+c.base)*.18;if(c.mesh.position.distanceTo(player.position.clone().add(new THREE.Vector3(0,1,0)))<1.5){c.got=true;c.mesh.visible=false;if(c.type==='star'){count++;coins+=1}else if(c.type==='shell'){coins+=4;toast('Pretty seashell! +4 coins 🐚')}else{coins+=3;toast('Balloon found! +3 coins 🎈')}$('stars').textContent=count;$('coins').textContent=coins;if(count%10===0&&count>0)toast('Wonderful! '+count+' stars collected ⭐');save()}}
  for(let i=0;i<people.length;i++){let p=people[i];p.position.x=p.userData.homeX+Math.sin(clock*.45+p.userData.phase)*1.7;p.position.z=p.userData.homeZ+Math.cos(clock*.4+p.userData.phase)*1.7}for(const t of traffic){t.mesh.position.x+=t.speed*dt;if(t.mesh.position.x>112)t.mesh.position.x=-112;if(t.mesh.position.x< -112)t.mesh.position.x=112}
- for(let i=0;i<critters.length;i++){let a=critters[i];a.position.x+=Math.sin(clock*.8+i)*dt*.45;a.rotation.y=Math.sin(clock+i)*.2}
+ for(let i=0;i<critters.length;i++){let a=critters[i];if(a===companion){let dx=player.position.x-a.position.x,dz=player.position.z-a.position.z,d=Math.hypot(dx,dz);if(d>2.2){a.position.x+=dx/d*dt*3.6;a.position.z+=dz/d*dt*3.6;a.rotation.y=Math.atan2(dx,dz)}a.position.y=.06+Math.abs(Math.sin(clock*5))*.08}else{a.position.x+=Math.sin(clock*.8+i)*dt*.45;a.position.y=Math.abs(Math.sin(clock*2+i))*.035;a.rotation.y=Math.sin(clock+i)*.2}}
  clouds.forEach((c,i)=>{c.position.x+=dt*(.6+i*.04);if(c.position.x>115)c.position.x=-115});
  updateGoal();
  const px=player.position.x,pz=player.position.z;let zone=insideBuilding?insideBuilding.label: px>66?'Sunny Beach':px< -12&&pz< -12?'Green Park':px< -42&&pz>12?'Playground':Math.abs(px)<18||Math.abs(pz)<18?'Town Square':'Colour Town';$('zone').textContent=zone;$('mapdot').style.left=(50+px/2.4)+'%';$('mapdot').style.top=(50+pz/2.4)+'%';
