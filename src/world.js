@@ -65,6 +65,7 @@ export class CityWorld{
  makeStreetProps(){
   const wood=mat(0x493024),lanternBody=mat(0x8e3e2e),glow=new THREE.MeshStandardMaterial({color:0xffd58a,emissive:0xff9d42,emissiveIntensity:1.15});
   const green=[mat(0x24543d),mat(0x32684a),mat(0x52734a)];
+  const stone=mat(0x8b887d,.95);
   // Village trees and stone planters.
   for(let i=0;i<38;i++){
    const side=i%2===0?-1:1,z=-800+Math.floor(i/2)*84+(Math.random()-.5)*20;
