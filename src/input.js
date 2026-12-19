@@ -2,34 +2,38 @@ export class InputController {
   constructor() {
     this.state = {left:false, right:false, gas:false, brake:false, boost:false};
     this.activePointers = new Map();
+    this.buttons = [...document.querySelectorAll("[data-control]")];
     this.bindTouch();
     this.bindKeyboard();
   }
 
   bindTouch() {
-    document.querySelectorAll("[data-control]").forEach(button => {
+    this.buttons.forEach(button => {
       const key = button.dataset.control;
       button.addEventListener("pointerdown", e => {
         e.preventDefault();
-        if (e.pointerId !== undefined) this.activePointers.set(e.pointerId, key);
-        this.state[key] = true;
-        button.classList.add("pressed");
+        this.activePointers.set(e.pointerId, key);
+        this.refreshTouchState();
       }, {passive:false});
-
-      const release = e => {
-        const pointerKey = this.activePointers.get(e.pointerId);
-        if (pointerKey) {
-          this.activePointers.delete(e.pointerId);
-          this.state[pointerKey] = [...this.activePointers.values()].includes(pointerKey);
-        } else {
-          this.state[key] = [...this.activePointers.values()].includes(key);
-        }
-        button.classList.remove("pressed");
-      };
-      window.addEventListener("pointerup", release);
-      window.addEventListener("pointercancel", release);
-      button.addEventListener("lostpointercapture", release);
       button.addEventListener("contextmenu", e => e.preventDefault());
+    });
+    const release = e => {
+      if (this.activePointers.has(e.pointerId)) {
+        this.activePointers.delete(e.pointerId);
+        this.refreshTouchState();
+      }
+    };
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    window.addEventListener("lostpointercapture", release);
+  }
+
+  refreshTouchState() {
+    for (const key of Object.keys(this.state)) {
+      this.state[key] = [...this.activePointers.values()].includes(key);
+    }
+    this.buttons.forEach(button => {
+      button.classList.toggle("pressed", [...this.activePointers.values()].includes(button.dataset.control));
     });
   }
 
@@ -39,11 +43,18 @@ export class InputController {
       ArrowUp:"gas", KeyW:"gas", ArrowDown:"brake", KeyS:"brake",
       ShiftLeft:"boost", ShiftRight:"boost"
     };
+    const held = new Set();
     addEventListener("keydown", e => {
-      if (map[e.code]) { this.state[map[e.code]] = true; e.preventDefault(); }
+      const key = map[e.code];
+      if (key) { held.add(e.code); this.state[key] = true; e.preventDefault(); }
     });
     addEventListener("keyup", e => {
-      if (map[e.code]) { this.state[map[e.code]] = false; e.preventDefault(); }
+      const key = map[e.code];
+      if (key) {
+        held.delete(e.code);
+        this.state[key] = [...held].some(code => map[code] === key);
+        e.preventDefault();
+      }
     });
     addEventListener("blur", () => this.reset());
     document.addEventListener("visibilitychange", () => {
@@ -54,6 +65,6 @@ export class InputController {
   reset() {
     this.activePointers.clear();
     Object.keys(this.state).forEach(key => this.state[key] = false);
-    document.querySelectorAll("[data-control].pressed").forEach(button => button.classList.remove("pressed"));
+    this.buttons.forEach(button => button.classList.remove("pressed"));
   }
 }
