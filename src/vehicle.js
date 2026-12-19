@@ -18,8 +18,17 @@ export function createCar(color=0x16b9e8){
   const rim=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.295,18),alloy);rim.rotation.z=Math.PI/2;pivot.add(rim);
   const hub=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.31,12),carbon);hub.rotation.z=Math.PI/2;pivot.add(hub);wheels.push({pivot,front:z<0});
  }
+ // Driver-facing cockpit details visible in first-person camera mode.
+ const dashMat=material(0x101820,.35,.42),screenMat=new THREE.MeshStandardMaterial({color:0x42d9ff,emissive:0x087fa8,emissiveIntensity:1.6}),seatMat=material(0x111820,.12,.72);
+ add(new THREE.BoxGeometry(1.72,.18,.48),dashMat,0,1.37,-.72);
+ add(new THREE.BoxGeometry(.48,.08,.025),screenMat,0,1.48,-.91);
+ add(new THREE.BoxGeometry(.62,.78,.58),seatMat,0,1.12,.95);
+ const wheelGroup=new THREE.Group();wheelGroup.position.set(0,1.36,-.18);wheelGroup.rotation.x=-.18;root.add(wheelGroup);
+ const steering=new THREE.Mesh(new THREE.TorusGeometry(.31,.045,8,28),carbon);wheelGroup.add(steering);
+ const spoke=new THREE.Mesh(new THREE.BoxGeometry(.055,.48,.055),alloy);spoke.position.y=-.015;wheelGroup.add(spoke);
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,.07,12),carbon);hub.rotation.x=Math.PI/2;wheelGroup.add(hub);
  const underglow=new THREE.PointLight(color,1.4,5);underglow.position.y=.2;root.add(underglow);
- root.userData.wheels=wheels;root.userData.underglow=underglow;
+ root.userData.wheels=wheels;root.userData.underglow=underglow;root.userData.steeringWheel=wheelGroup;
  return root;
 }
 export class VehicleController{
