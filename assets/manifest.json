@@ -1,0 +1,2107 @@
+{
+  "count": 300,
+  "source_repository": "https://github.com/Touhid-HZ/shooter-asset-library",
+  "license": "CC0 1.0 per source ATTRIBUTION.md",
+  "models": [
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-building-barricade-doorway-a.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-building-barricade-doorway-a.glb",
+      "bytes": 8216,
+      "sha256": "0d8bc73f2cf7912b6a60affaa706c99774af7cb72c15f91dfd66870a5bf2add0"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-building-column-wide.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-building-column-wide.glb",
+      "bytes": 4344,
+      "sha256": "9cc036176e9b23aeb906dbae798c24b19fc6a1a64879ccbc6e0c7ea6514ca910"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-building-gutter-vertical-bottom.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-building-gutter-vertical-bottom.glb",
+      "bytes": 8720,
+      "sha256": "8f324e680d03a3d6f4935dec9fd387a9e0b437a64b58f4e973eaa1ab97e91de9"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-building-stairs-center.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-building-stairs-center.glb",
+      "bytes": 12820,
+      "sha256": "0f34d1cc7a401b9da4301d685b6c1c2d78702dfed8799007863a88ba51aa05f0"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-building-wall-doorway-wide-square.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-building-wall-doorway-wide-square.glb",
+      "bytes": 6324,
+      "sha256": "4d95dbe33a03b4e5624c6040f4e87610a3b6b6e2f5ad1c798867eca655534996"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-city-commercial-building-e.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-city-commercial-building-e.glb",
+      "bytes": 128208,
+      "sha256": "edbe5b49858a3c83e72d3cf496129c06082ef3a3d6005769f8883138e275b456"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-city-commercial-detail-overhang-wide.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-city-commercial-detail-overhang-wide.glb",
+      "bytes": 6716,
+      "sha256": "e94c5d603936a225c8d37650044cebdae99c112c49273dc19a3ee3fb2dca2bf0"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-city-commercial-low-detail-building-n.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-city-commercial-low-detail-building-n.glb",
+      "bytes": 5904,
+      "sha256": "8ab4dc2ed40e3f0c2d82eb9010b6e50a946dc07a3125e28568f0dfd12eae00bd"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-city-industrial-building-n.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-city-industrial-building-n.glb",
+      "bytes": 108852,
+      "sha256": "048ab070e52fffcab194ee054a158e016b40fead68b059e619da854c3a370b8a"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-city-roads-light-curved-cross.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-city-roads-light-curved-cross.glb",
+      "bytes": 24916,
+      "sha256": "811f6e8ed725ec9fb77ca8ba6cf2125b7268fececa750ef0a5948c233ba47da9"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-city-roads-road-curve-barrier.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-city-roads-road-curve-barrier.glb",
+      "bytes": 17936,
+      "sha256": "56abcc66a83aa4f15097a6567215a1d0fe83f9d874d11fae2eba5e6bfb3bfdfe"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-city-roads-road-intersection.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-city-roads-road-intersection.glb",
+      "bytes": 7900,
+      "sha256": "3ebc88956fc771c505f30d616a86f5509b83aa07a0d893ddc82a91553c173eca"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-city-roads-road-slant.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-city-roads-road-slant.glb",
+      "bytes": 5272,
+      "sha256": "cef6f65d1e5c942c02461f3dd48692679d73a8c00c6c4a73fd7e7ec1ebe45d74"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-city-suburban-building-type-a.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-city-suburban-building-type-a.glb",
+      "bytes": 98604,
+      "sha256": "49f32e20b9dcd24b1c8f6d6488807b8c8cb684cbb595bfb0bb36ad903e470faa"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-city-suburban-building-type-q.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-city-suburban-building-type-q.glb",
+      "bytes": 98632,
+      "sha256": "9b56037cab0de804e308766cc5e69b95b3576ffb444084c9016a0748cbcaca04"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-city-suburban-path-short.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-city-suburban-path-short.glb",
+      "bytes": 2944,
+      "sha256": "0f657ebadf8c56adcd54335b8da2e54120f539918ea50509812731790ef99c2b"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-factory-button-floor-square-small.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-factory-button-floor-square-small.glb",
+      "bytes": 15984,
+      "sha256": "5406b26ea4f86c51ee20ee04849cee281d080c550c918e4d1aa535c923ffd18b"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-factory-conveyor-bars-high-slope.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-factory-conveyor-bars-high-slope.glb",
+      "bytes": 20500,
+      "sha256": "6693f9765f1c2d52bdd14bc74efe61f797657fcd320af4ae22467717b12b1d3f"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-factory-conveyor-long-sides.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-factory-conveyor-long-sides.glb",
+      "bytes": 22100,
+      "sha256": "511a8f3613c20ccf8039cdc63b7635b9e2fba928c2c9a8a13a63b3e33864b310"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-factory-conveyor-stripe.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-factory-conveyor-stripe.glb",
+      "bytes": 23592,
+      "sha256": "c120efb00c977c69322de43d5209d5ebc9318905042e3dc9f37e0475bbd24dc0"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-factory-indicator-special-arrow.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-factory-indicator-special-arrow.glb",
+      "bytes": 2500,
+      "sha256": "3cd514de3e283705df2baccf7cea62a70ba64e87311252fe26788be4377c0d49"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-factory-pipe-glass-large-junction.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-factory-pipe-glass-large-junction.glb",
+      "bytes": 25332,
+      "sha256": "6455bb9205f590fa95c91e6da8a3d8a01ffaeaaa84a3ff89251412af835a61e4"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-factory-piston-thin-square.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-factory-piston-thin-square.glb",
+      "bytes": 29424,
+      "sha256": "546f8b9c1a54eeba10dcc9d3de31ff16c3d413fb35cb437be650fbc6c0f37b15"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-factory-structure-doorway.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-factory-structure-doorway.glb",
+      "bytes": 6464,
+      "sha256": "3d06e694412c47b85a85b9f15a60c532900f7bb1a95dba5dc9b942dcdbb4ce12"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-graveyard-altar-stone.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-graveyard-altar-stone.glb",
+      "bytes": 17164,
+      "sha256": "6cdcdc19c2d979fc0fafa073bc31db9a45ddc76390bfef366f23e92768d7dde9"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-graveyard-coffin.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-graveyard-coffin.glb",
+      "bytes": 24696,
+      "sha256": "e372964ef6d9d623f6ea5dacd9b4d68eda417706b4246a9b62a38106adf2defd"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-graveyard-detail-bowl.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-graveyard-detail-bowl.glb",
+      "bytes": 17472,
+      "sha256": "84ef12ff1eac613fd96fb0be19f905caa66f019a642fa527b92429f0459fc710"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-graveyard-gravestone-wide.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-graveyard-gravestone-wide.glb",
+      "bytes": 23020,
+      "sha256": "ddbdd815905b3365a991b9b264997c81f2d38235e11ab88a0b594700c34455c3"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-graveyard-pillar-obelisk.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-graveyard-pillar-obelisk.glb",
+      "bytes": 8552,
+      "sha256": "f7a9d985522d8bb1eef765ce2b841588b43c8607b32c87056945696a172b3bf1"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-graveyard-stone-wall-column.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-graveyard-stone-wall-column.glb",
+      "bytes": 13744,
+      "sha256": "7c979fd9868e28c0d762d11a8deccc33075afe8a47cbf5adf833396383172a5b"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-modular-buildings-building-corner.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-modular-buildings-building-corner.glb",
+      "bytes": 3152,
+      "sha256": "2afe63d13e10f072ff4be782c5ef1a44a5cda2062959d1901fd9272308da2d79"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-modular-buildings-building-window-balcony.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-modular-buildings-building-window-balcony.glb",
+      "bytes": 7512,
+      "sha256": "35287369925027795dabbe83600342518b708daedcf53f92a57bed1f863d3c19"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-modular-buildings-building-windows-high-top-round.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-modular-buildings-building-windows-high-top-round.glb",
+      "bytes": 7112,
+      "sha256": "1ca1d414dbedd544a429c197ea9ebe59fdfe407a504aa0bee0a79fd29a79420e"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-modular-buildings-roof-flat-border-center-corner.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-modular-buildings-roof-flat-border-center-corner.glb",
+      "bytes": 4716,
+      "sha256": "054d5c810a8bc196ccbbe8d71e3458eae0a8c97a0d0fcaf78ff80a72f5fdb397"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-modular-buildings-roof-gable-end.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-modular-buildings-roof-gable-end.glb",
+      "bytes": 3452,
+      "sha256": "b68db641f6bf36e9ced4fe00e92dc711e6b3edbc9cb85881f918a6af66ef8a28"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-modular-buildings-window-brown-round-top.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-modular-buildings-window-brown-round-top.glb",
+      "bytes": 5916,
+      "sha256": "7c93b9632031dd5d11f7bdb8fcde8997f59317b84d4189ed18f2908bcd96053e"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-retro-urban-balcony-ladder-top.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-retro-urban-balcony-ladder-top.glb",
+      "bytes": 3672,
+      "sha256": "e4bdb19c168791c697c6824866e3a491c5843b6dc48dfa53f2e3e3683674ff48"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-retro-urban-detail-cables-type-b.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-retro-urban-detail-cables-type-b.glb",
+      "bytes": 2152,
+      "sha256": "c895c99e352dd5ca00743663b9408a09bde9bd1f8dd2c7b2cc94d7d361f66559"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-retro-urban-road-asphalt-corner-inner.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-retro-urban-road-asphalt-corner-inner.glb",
+      "bytes": 4260,
+      "sha256": "69e2f072956b947f413c4404ee8623ba9ed58b00b5bf33dc573bfd4c51ca8636"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-retro-urban-roof-metal-type-a.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-retro-urban-roof-metal-type-a.glb",
+      "bytes": 5620,
+      "sha256": "91c5f28be3d30dfd209a6be24786a20d5c279256baaa8274d933e34a058de40a"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-retro-urban-wall-a-column-painted.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-retro-urban-wall-a-column-painted.glb",
+      "bytes": 4804,
+      "sha256": "c52c80849456610b81e29834c1512c461df726a4161a4efa91fba728f6eb4c04"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-retro-urban-wall-a-painted-diagonal.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-retro-urban-wall-a-painted-diagonal.glb",
+      "bytes": 3124,
+      "sha256": "30dac23e0b786f696598ba794cf47a2a54a0ebcb7acc24c7502830c1d38e4d65"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-retro-urban-wall-b-low.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-retro-urban-wall-b-low.glb",
+      "bytes": 3364,
+      "sha256": "d6ac0eda9035fd1d8342f71c2eb49bdadfb03593f824dc80d34321a79ac7aba1"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/k-retro-urban-window-small-type-a.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/k-retro-urban-window-small-type-a.glb",
+      "bytes": 4504,
+      "sha256": "ded392c6c33bd22ca67e6922f6e0f0bc18ae21428d9949d42e01fa293a441025"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/q-downtown-brick-cornercolumn-center-half.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/q-downtown-brick-cornercolumn-center-half.glb",
+      "bytes": 904648,
+      "sha256": "aba489ea6e44f6f70ac17ed3a31d96403748cca551a935f7f0a168bb2b75fa33"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/q-downtown-brick-plain-3.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/q-downtown-brick-plain-3.glb",
+      "bytes": 902616,
+      "sha256": "41fd368936e6c83a72dcf47fa53c43efd9f69fc4bb43b0f4646166281a2b5a32"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/q-downtown-cornice-brick-l.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/q-downtown-cornice-brick-l.glb",
+      "bytes": 901352,
+      "sha256": "d22c6c3bd9247c34009fb02e397f64e2f33955c41d7632ddee3e48f36988c269"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/q-downtown-decal-arrowturnright.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/q-downtown-decal-arrowturnright.glb",
+      "bytes": 339104,
+      "sha256": "27e26776a1b9bc28ce0a31809854b30b48f21d29001eb96bdba1f785e16f4227"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/q-downtown-doorframe-trim.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/q-downtown-doorframe-trim.glb",
+      "bytes": 1662824,
+      "sha256": "c72c18ee20912b73f28f87db7d8d082b01c93fa8cf937131352d73350fbf5323"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/q-downtown-metal-plain-1.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/q-downtown-metal-plain-1.glb",
+      "bytes": 1527808,
+      "sha256": "f424da13671ee7ddb189e3f826d2636b33bf2bdbff306737730f88898aeb0bd3"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/q-downtown-roof-slate-innercorner.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/q-downtown-roof-slate-innercorner.glb",
+      "bytes": 1193848,
+      "sha256": "19a540646c077660a8443c40c3292b8f1c34ec368c9c88b6875f410de66fe9d4"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/q-downtown-stairs-rails-metal.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/q-downtown-stairs-rails-metal.glb",
+      "bytes": 665488,
+      "sha256": "c2f396a4ddbb840a807d26697a475a4408b6ea9a1d91224ec69b1ac7289b6103"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/q-downtown-trim-column-center.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/q-downtown-trim-column-center.glb",
+      "bytes": 709856,
+      "sha256": "d81add293b2f3164d341fd68db981568cb24a605ab0be8e99edd8b03af6dc73c"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/q-street-street-bridge-ramp.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/q-street-street-bridge-ramp.glb",
+      "bytes": 62784,
+      "sha256": "b2f7d9becd7966d311a08b9aaef98af79d86cc51171cb14914bc7961db1502b7"
+    },
+    {
+      "category": "buildings",
+      "file": "assets/glb/buildings/q-street-trafficlight.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/buildings/q-street-trafficlight.glb",
+      "bytes": 25960,
+      "sha256": "399d36c78be01de1f8376efd259dab7fc09452cbea35fc97992ce067664f9434"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/k-blocky-characters-character-a.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/k-blocky-characters-character-a.glb",
+      "bytes": 113596,
+      "sha256": "8ee5dae167ec589863f6bba222467eb90ace8be357a4c5abfcab289290181616"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/k-blocky-characters-character-d.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/k-blocky-characters-character-d.glb",
+      "bytes": 113596,
+      "sha256": "bd7cbf0d45e58f6809e3249a84502ce629ac53bfa13bc39fb0a83d171faf84bf"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/k-blocky-characters-character-h.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/k-blocky-characters-character-h.glb",
+      "bytes": 113596,
+      "sha256": "f62fcf774dc6d61d64a3616803bc3a71176e1aee252020dd3ef680ef0a95d588"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/k-blocky-characters-character-k.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/k-blocky-characters-character-k.glb",
+      "bytes": 113596,
+      "sha256": "1b0f9b218eda8444e68e988b1b87786ca058928a6c091bc3e44986363fefbc3b"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/k-blocky-characters-character-n.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/k-blocky-characters-character-n.glb",
+      "bytes": 113596,
+      "sha256": "1ea5a0cb0c65f51d6a1b40caa15a27f625365d341f33392a2bd926b0bf695394"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/k-blocky-characters-character-r.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/k-blocky-characters-character-r.glb",
+      "bytes": 113596,
+      "sha256": "b880654e0bcf4cfda119750d1ae0842ccfb73ae22f7844ab95015122b746808a"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/k-mini-characters-aid-cane.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/k-mini-characters-aid-cane.glb",
+      "bytes": 8524,
+      "sha256": "cf7da205d71bfa531cc5839430392efc8f5c58887e65fe0d3c1e226776c7352a"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/k-mini-characters-aid-glasses.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/k-mini-characters-aid-glasses.glb",
+      "bytes": 6764,
+      "sha256": "adb8bb84ba24413068e28a800ccb8cc50060c77dc28df4cdddaee6c4d30b6289"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/k-mini-characters-aid-sunglasses.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/k-mini-characters-aid-sunglasses.glb",
+      "bytes": 6324,
+      "sha256": "5532a56de76274c80941b44fd5c96ba2636ab211d17987e3944ecb5051e88020"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/k-mini-characters-character-female-c.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/k-mini-characters-character-female-c.glb",
+      "bytes": 252040,
+      "sha256": "3cd9e1b5d6409fce0ba1af617d9e008c3069493185a4c100f49fb99a2626a055"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/k-mini-characters-character-male-a.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/k-mini-characters-character-male-a.glb",
+      "bytes": 246916,
+      "sha256": "77572792bfe2773b715b8cd8e18644b52b3e1f155fe10450254b50f9c364382a"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/k-mini-characters-character-male-d.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/k-mini-characters-character-male-d.glb",
+      "bytes": 245184,
+      "sha256": "dd12b2e75ffb1cdb45aaec3916c3d6e732929ccb4a8b89b946f69baaabfa64da"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/k-mini-characters-wheelchair-deluxe.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/k-mini-characters-wheelchair-deluxe.glb",
+      "bytes": 60588,
+      "sha256": "b72046e5ce52770fc7d7cf36623d7599e7247d6071659a39df915a9fc62e942f"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/q-basechars-eyebrows-female.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/q-basechars-eyebrows-female.glb",
+      "bytes": 826968,
+      "sha256": "7ad54af1e11263dec94fb601aa0790de1f2f35560cfdced6f1b7256203c594b7"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/q-basechars-hair-buns.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/q-basechars-hair-buns.glb",
+      "bytes": 931192,
+      "sha256": "a491a0b322acb4a3606493213f190cbdc5389cffb4f51c6f3b0de08461ce9163"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/q-basechars-hair-simpleparted.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/q-basechars-hair-simpleparted.glb",
+      "bytes": 671720,
+      "sha256": "2b171cabffea5609c63bd34f043f67a84571754147f72a59bc7a430209a0107d"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/q-robot-robot.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/q-robot-robot.glb",
+      "bytes": 211596,
+      "sha256": "3b7a4a7227ae501c9b6be15896ddbc95b47dfb65cfa666f36452cba2cac50fb8"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/q-toonshooter-character-soldier.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/q-toonshooter-character-soldier.glb",
+      "bytes": 1396864,
+      "sha256": "cdd809c5755cdad762d6151ebee1e892962d88412cd37fe6bddf93a1275e032c"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/q-toonshooter-u-cowboy-male.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/q-toonshooter-u-cowboy-male.glb",
+      "bytes": 879600,
+      "sha256": "923258a0c1a70fbc0ee05b727a50e05e786512fcfc765b052dc40441ce9a9293"
+    },
+    {
+      "category": "characters",
+      "file": "assets/glb/characters/q-toonshooter-weapons.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/characters/q-toonshooter-weapons.glb",
+      "bytes": 666552,
+      "sha256": "a9593916ab2a2c28f54f06cd229206ca9d30bc5b32199997428ba50ba231309c"
+    },
+    {
+      "category": "enemies",
+      "file": "assets/glb/enemies/q-easy-enemies-frog.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/enemies/q-easy-enemies-frog.glb",
+      "bytes": 298224,
+      "sha256": "b2cc51d5a33343007a1cabeee794f07f24b92969071f886270158f25f9e43ae2"
+    },
+    {
+      "category": "enemies",
+      "file": "assets/glb/enemies/q-easy-enemies-snake-angry.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/enemies/q-easy-enemies-snake-angry.glb",
+      "bytes": 109400,
+      "sha256": "d4d3110f5fc873d2f1be93caf352f4031c928d5818f13f9e01264a0e9aafe070"
+    },
+    {
+      "category": "enemies",
+      "file": "assets/glb/enemies/q-easy-enemies-snake.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/enemies/q-easy-enemies-snake.glb",
+      "bytes": 104728,
+      "sha256": "ecddaecb6fd4bdd7dabd5cbdd2ddf287b8023d83f270b103fe88c0dd04dc853f"
+    },
+    {
+      "category": "enemies",
+      "file": "assets/glb/enemies/q-easy-enemies-wasp.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/enemies/q-easy-enemies-wasp.glb",
+      "bytes": 227640,
+      "sha256": "0cb34fe6967555aa98741b2f15581fe65371161d618e7b2076bfa0301bf4407f"
+    },
+    {
+      "category": "enemies",
+      "file": "assets/glb/enemies/q-monsters-dragon.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/enemies/q-monsters-dragon.glb",
+      "bytes": 116288,
+      "sha256": "071148e30ec3b4ed6412dc32234e370427466049c2160d713e2330a7ade8722d"
+    },
+    {
+      "category": "enemies",
+      "file": "assets/glb/enemies/q-monsters-skeleton.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/enemies/q-monsters-skeleton.glb",
+      "bytes": 72072,
+      "sha256": "65639608f5f2d430291851d290259c67168b7afd61c775bfe0d81b1105b45be1"
+    },
+    {
+      "category": "enemies",
+      "file": "assets/glb/enemies/q-toonshooter-b-alien.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/enemies/q-toonshooter-b-alien.glb",
+      "bytes": 698524,
+      "sha256": "5f3ae281302a4a297ceff316210fb450c92c7fe68448a1ae396d990dd4836c18"
+    },
+    {
+      "category": "enemies",
+      "file": "assets/glb/enemies/q-toonshooter-b-ninja.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/enemies/q-toonshooter-b-ninja.glb",
+      "bytes": 642428,
+      "sha256": "c9371c77a55230ec2dee80e588a3db884f1077cf7be6a3f7da656fa0511e1035"
+    },
+    {
+      "category": "enemies",
+      "file": "assets/glb/enemies/q-toonshooter-b-orc.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/enemies/q-toonshooter-b-orc.glb",
+      "bytes": 685900,
+      "sha256": "a3b88364bc57907284f513fc7c32108699616743419e8a4f47e74ff3ec856abe"
+    },
+    {
+      "category": "enemies",
+      "file": "assets/glb/enemies/q-toonshooter-s-pinkblob.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/enemies/q-toonshooter-s-pinkblob.glb",
+      "bytes": 68380,
+      "sha256": "7e321b1423dafd4ad08d0e333e79a35c5541b2113cb8f418119c77726f485ed9"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-mini-forest-bridge.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-mini-forest-bridge.glb",
+      "bytes": 32460,
+      "sha256": "cafd760fb763fe2a76ad84b469683d18209a2b2ff013b1e11516d0fd62be2a6d"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-mini-forest-patch-dirt.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-mini-forest-patch-dirt.glb",
+      "bytes": 10176,
+      "sha256": "0072eff50ddf6cfca2655e994ebf6654ef00f5f34ca5e09b5af654b668186abb"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-mini-forest-tent.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-mini-forest-tent.glb",
+      "bytes": 77896,
+      "sha256": "a3f6e7a1597ccbf57f5345e6647844e21f632e03c5faae9a45af7140c7371262"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-bridge-center-stoneround.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-bridge-center-stoneround.glb",
+      "bytes": 5080,
+      "sha256": "ec0e73f593a3230b9f10bfe69dec5e95c8c031f1a1a81e1a308501ef3a70e68c"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-bridge-stonenarrow.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-bridge-stonenarrow.glb",
+      "bytes": 17724,
+      "sha256": "ea011dbaa2926013456c001ac93d24be07c2b1bed98fe5b24aae372f68c5ff24"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-cactus-tall.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-cactus-tall.glb",
+      "bytes": 9668,
+      "sha256": "d43a1aca5952e1f8a104d64a0edfec09c39f15102ca6bdc531460dd5a2c53d25"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-cliff-blockcave-rock.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-cliff-blockcave-rock.glb",
+      "bytes": 5432,
+      "sha256": "2c373a596840a4f3bffa1aba7a93d7da9d2aa1dded54f7a9966e4e4b3fce7d43"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-cliff-blockslope-rock.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-cliff-blockslope-rock.glb",
+      "bytes": 6720,
+      "sha256": "82fe2e0477c7ce2c5994435f44074022cb2a36f56ff40bd34598cbfc87286885"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-cliff-corner-rock.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-cliff-corner-rock.glb",
+      "bytes": 2360,
+      "sha256": "4a22b80e18ac1798035867b7ff6e4d78161fa25b507112c903ad6f80765cf181"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-cliff-cornerlarge-stone.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-cliff-cornerlarge-stone.glb",
+      "bytes": 3296,
+      "sha256": "14f4277abed51493896bbf223fbc9cda9d1813a6b34a6e6ccb859e00ac1dd38a"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-cliff-halfcorner-stone.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-cliff-halfcorner-stone.glb",
+      "bytes": 3132,
+      "sha256": "0f0b76f0e219eecc81f0f27b8ce46c22502e8c66fb766f68d4b0b2d1991cb76f"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-cliff-stepscorner-rock.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-cliff-stepscorner-rock.glb",
+      "bytes": 17544,
+      "sha256": "5a44b8d6be16b43e007818bb55e9558aac980caae30b6b3dfb20a24c6cc7d5d3"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-cliff-topdiagonal-stone.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-cliff-topdiagonal-stone.glb",
+      "bytes": 10540,
+      "sha256": "866d18b509592e88cba8b0e9414727e17c3d615f1a8731a241258a70fde417f4"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-crops-bamboostagea.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-crops-bamboostagea.glb",
+      "bytes": 22092,
+      "sha256": "7bafbd69c78b1f6b92fe72e8fd6d1b6ea4b25d6af141c0baa85c27b60aa34e41"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-crops-dirtdoublerowend.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-crops-dirtdoublerowend.glb",
+      "bytes": 6248,
+      "sha256": "997b8cc31495742e1ab278bcbf4f49afb4167c2aa5d5cc18422bb044f9d3b27e"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-crops-wheatstageb.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-crops-wheatstageb.glb",
+      "bytes": 30040,
+      "sha256": "589db4d6fe0bd7616c1f1c2f10a335704b2dad5d24638dc08a5b2e5334c68852"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-fence-simplediagonal.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-fence-simplediagonal.glb",
+      "bytes": 6688,
+      "sha256": "47529aa3517e4d785e7e5635c1347ab551273a70d094656ebcfbda4fe5167c8a"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-flower-redb.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-flower-redb.glb",
+      "bytes": 8080,
+      "sha256": "1ed430a4ee2be9e86649e1ce22ec23162814a3f8c2ad133117315db19293fc16"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-grass.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-grass.glb",
+      "bytes": 11496,
+      "sha256": "260e41d3e5f2472492ed7b475c5b92a30b13ce2bad408535b5ff50574d4575e7"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-ground-pathendclosed.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-ground-pathendclosed.glb",
+      "bytes": 5824,
+      "sha256": "d260528d7bf288792f6e2dcb63be5eb25957cd92edd5dcb53e12295ea5e22358"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-ground-riverbendbank.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-ground-riverbendbank.glb",
+      "bytes": 5692,
+      "sha256": "fe9a92785a74bf4c3b716a83b5bdddc2a28e4ca9266db8922d4d3f24ee3eaef1"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-ground-riverside.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-ground-riverside.glb",
+      "bytes": 4544,
+      "sha256": "99d5d9f3d12fde4e34b7b341507dcb332bfc054351d4d01ccf35d8e9d0197155"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-log-large.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-log-large.glb",
+      "bytes": 7924,
+      "sha256": "e7a92369062d491e5a31a163d390e07db04ee573605bbfa84c00660d18896b4c"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-mushroom-tantall.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-mushroom-tantall.glb",
+      "bytes": 6500,
+      "sha256": "58d0078e531d6118c0cb39110c77fe3d564398379bb7f2e3f5f572321c0fc4ff"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-plant-bush.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-plant-bush.glb",
+      "bytes": 4396,
+      "sha256": "ae7b1beb39e242b13f5f29e3ec23ef21034b814f82297b8aa00a9bf4e1b09590"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-platform-beach.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-platform-beach.glb",
+      "bytes": 13204,
+      "sha256": "4fa4a12535983be876098841c2114bfd755a590b0db84251f44a96cbd224bfe5"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-rock-larged.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-rock-larged.glb",
+      "bytes": 7992,
+      "sha256": "e4fefd8d8d7deab42be61bd222bcd088330012f0025789146b81f25a46095ffd"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-rock-smallflata.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-rock-smallflata.glb",
+      "bytes": 3300,
+      "sha256": "40ceafacfaabb0f04f93688fd8696c1464c65512bef219e1459c1f238cbbbe21"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-rock-talla.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-rock-talla.glb",
+      "bytes": 12072,
+      "sha256": "88250f236a3b75f8b55c1d8afb6af020f8a91b1e81f9fb51f7ef513420d45a2d"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-rock-talli.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-rock-talli.glb",
+      "bytes": 5584,
+      "sha256": "653ac732b440346ad7addd65e92caa54e34e150d78f0ea6fec8863a07cdb9e4c"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-stone-largea.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-stone-largea.glb",
+      "bytes": 7124,
+      "sha256": "fe486a13775e833b1aca99413a89e013f300841de80f42ecd44ceaf43720f17b"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-stone-smallc.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-stone-smallc.glb",
+      "bytes": 2620,
+      "sha256": "dfc8129bc9290155c524aeaf3b845aa68eb72580afccd5b969d598294d147136"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-stone-smallh.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-stone-smallh.glb",
+      "bytes": 5772,
+      "sha256": "c13f8f724cb64f06df2fd7fa1b9964690f2f44f5f45c459874d6e9546c90613b"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-stone-talle.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-stone-talle.glb",
+      "bytes": 4764,
+      "sha256": "626eb1f842d8bdfe4c2be86dc7b469ebceadaed2402871c21a90324a0231a318"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-stump-rounddetailed.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-stump-rounddetailed.glb",
+      "bytes": 8188,
+      "sha256": "3017359bd0bdf84fa137f8aca33b31b1a54c3a3f11d36e1d0995868dedd53768"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-tree-blocks-dark.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-tree-blocks-dark.glb",
+      "bytes": 10132,
+      "sha256": "fa47040f418e9985c237a670524d0b29e2c01380c76fe1204ad89665b69fa670"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-tree-default.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-tree-default.glb",
+      "bytes": 9428,
+      "sha256": "562d29638c902de3c7bee465d3a53bb77117efbc392ae04ed894faf6b5dc691d"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-tree-oak-fall.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-tree-oak-fall.glb",
+      "bytes": 14640,
+      "sha256": "43a258d17b5428d8ef525a19e30e667caeeb330b6f3cb367a07da12093ff97a1"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-tree-pinedefaultb.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-tree-pinedefaultb.glb",
+      "bytes": 18180,
+      "sha256": "a752ea5775c6fb17513f764d57ead534f44dfdd85188b842995ac9ba0e7065c1"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-tree-pineroundf.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-tree-pineroundf.glb",
+      "bytes": 16264,
+      "sha256": "fbeacc85c719a9e23e0d42f3ceb1cf44cf2537389e3d2141cb0716eefc40317d"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-tree-pinetallb.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-tree-pinetallb.glb",
+      "bytes": 7204,
+      "sha256": "49b54146351e1e009e97ee592f997a90a16b10c5467baf734d352df1cddec5d1"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-tree-simple-fall.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-tree-simple-fall.glb",
+      "bytes": 6496,
+      "sha256": "00e79a1c6bb936a7fecdeeff716ebca00f3914a931d2ec9389b07b0b6f8c3a2d"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/k-nature-tree-thin-dark.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/k-nature-tree-thin-dark.glb",
+      "bytes": 32488,
+      "sha256": "8f12bf461e38c43866ddfeaa56f77fadaa56425642bcb2e71dcf3c5c74abab47"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-birchtree-autumn-1.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-birchtree-autumn-1.glb",
+      "bytes": 106380,
+      "sha256": "dd589ffd7daa0dfcff347064b9ea70576a9feffef6ee6c1ef10e9b59c735d970"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-birchtree-dead-4.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-birchtree-dead-4.glb",
+      "bytes": 96628,
+      "sha256": "1dd22cc0e8825370019db448d5ad2392a40cefb0e15d29595a2e01b21aee1753"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-birchtree-snow-3.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-birchtree-snow-3.glb",
+      "bytes": 113864,
+      "sha256": "8be7bf5256c3995430e71363089709ba069a73928058cbc7900626c402a71fcd"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-bushberries-2.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-bushberries-2.glb",
+      "bytes": 50012,
+      "sha256": "1c0bc2a44017ab4030af4914361e78cdbe7af81df1782f8ba4b5c88dddf6e3b0"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-cactusflowers-3.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-cactusflowers-3.glb",
+      "bytes": 74448,
+      "sha256": "cab41398269dc4e8281b2917e05b481a7b665cb061293bb79e0f97741d40048b"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-commontree-autumn-2.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-commontree-autumn-2.glb",
+      "bytes": 179940,
+      "sha256": "7c4bc45279715a6508f2e62019b5becea484639835b428a761b3966a7d45e725"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-commontree-dead-5.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-commontree-dead-5.glb",
+      "bytes": 86412,
+      "sha256": "c5441edc8e1fc76af6bad5760318c331a04996f9d6f239856c8e0d77d89144b6"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-commontree-snow-3.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-commontree-snow-3.glb",
+      "bytes": 103984,
+      "sha256": "6422643ace59c45149b78095573e0bde0df1f1a3cb0ee1d4ac43e9e30da457be"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-grass.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-grass.glb",
+      "bytes": 13328,
+      "sha256": "8f16ac02bc9cac00bf98416bf0ce8f60ad87f0ebcb3c5a2ab2abbf4ef3145ee5"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-pinetree-4.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-pinetree-4.glb",
+      "bytes": 104188,
+      "sha256": "ccd8f88a01b2f0fc2d1efa36bb0b9b04a2f80d773133e53e3f535ab3b952d1af"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-pinetree-snow-2.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-pinetree-snow-2.glb",
+      "bytes": 103644,
+      "sha256": "e765f1ae98effd95f4e521e732c695bd48c0a8830daf4ef333fc227c66e3de5d"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-plant-5.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-plant-5.glb",
+      "bytes": 39500,
+      "sha256": "3d9261a7db3f3a6da8988c3b8727b273f39884fb63abe44a350c634b9c43572e"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-rock-moss-2.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-rock-moss-2.glb",
+      "bytes": 7040,
+      "sha256": "a4ff44446243b7ca671b6a58a86ba5cb5458b7ac6bee9eedc1e90c616c65a952"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-rock-snow-3.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-rock-snow-3.glb",
+      "bytes": 7676,
+      "sha256": "7dd3dc76e8f5881e627d26abbf4c36ae1c83e76babd2ffdabd4e65c13c7bb3c2"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-wheat.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-wheat.glb",
+      "bytes": 24492,
+      "sha256": "585ac2211ace1e6e208374b8cd43a8ae7a14d932dc82d1aa2412b7c6fe81149d"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-willow-autumn-3.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-willow-autumn-3.glb",
+      "bytes": 64824,
+      "sha256": "7732d270bb9f046df7554260ade1e80c2fa455fb3613cfd70488c38155c39203"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-willow-dead-snow-2.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-willow-dead-snow-2.glb",
+      "bytes": 125320,
+      "sha256": "29f76d1c0ae6b040643aa607aa2e05378385166854dcd178bc2e80bb0c81306b"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-nature150-willow-snow-5.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-nature150-willow-snow-5.glb",
+      "bytes": 106208,
+      "sha256": "5f602960aeab028e2587daf708051681379c65418a5cffb0daa5459e87b22f31"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-stylized-nature-commontree-1.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-stylized-nature-commontree-1.glb",
+      "bytes": 2789672,
+      "sha256": "27411649dd45d16abfe2e2b19335c61d6b31cd262d92700134686099bc203851"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-stylized-nature-deadtree-5.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-stylized-nature-deadtree-5.glb",
+      "bytes": 2955864,
+      "sha256": "f102f824a14eea6e28a5f85c33a7f48512b5cc5a807b17adffb6d7cbe54741a1"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-stylized-nature-grass-wispy-short.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-stylized-nature-grass-wispy-short.glb",
+      "bytes": 60808,
+      "sha256": "a55962853c4231f5d884abdb93e9edf23e521297249381014ff6f5f62de7de02"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-stylized-nature-pebble-round-5.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-stylized-nature-pebble-round-5.glb",
+      "bytes": 822312,
+      "sha256": "65242a97d242f429fd0d6dbbc8615872a011236110a6536cfc6c5ca452a1f048"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-stylized-nature-petal-2.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-stylized-nature-petal-2.glb",
+      "bytes": 446888,
+      "sha256": "edc75367fd419f23ae503d581b54df295fb61cd33d34a1ec8227dab0f085a9eb"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-stylized-nature-plant-1-big.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-stylized-nature-plant-1-big.glb",
+      "bytes": 762808,
+      "sha256": "d36ce4664a7960e63eb68a8a0b51230de26beb23b11324a1741c0ac9c6690e1d"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-stylized-nature-rockpath-round-small-2.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-stylized-nature-rockpath-round-small-2.glb",
+      "bytes": 892672,
+      "sha256": "ec7f7b861e3f969e2c37f5dadc53fe6f919a32ba9c62227900dbcc9f8cad61ca"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-stylized-nature-rockpath-square-wide.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-stylized-nature-rockpath-square-wide.glb",
+      "bytes": 977784,
+      "sha256": "8e9d927f7d4d30f99f55f775f5b53e17820f38ae3c2d6bf98c458e4e8ad2a9e1"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-trees-birch-3.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-trees-birch-3.glb",
+      "bytes": 89924,
+      "sha256": "c7f8415c56783cca2599dfe9a56e002258be219cad299ef221dae081411f6b22"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-trees-deadbirch-10.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-trees-deadbirch-10.glb",
+      "bytes": 43488,
+      "sha256": "5cccd39ea46570a0a1124a1bf91cd500f5ac6416ff07a0e6b71e8c4c6a8a76bb"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-trees-deadbirch-9.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-trees-deadbirch-9.glb",
+      "bytes": 30984,
+      "sha256": "963ce222ca8514481b10774b4af9599ce039227bcccf6d392227cdddfec5373d"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-trees-deadtree-7.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-trees-deadtree-7.glb",
+      "bytes": 20516,
+      "sha256": "951aac078a4d291c6fcdb5c45ab4dee67e0d7352000b477412d0e7a56783c529"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-trees-tree-10.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-trees-tree-10.glb",
+      "bytes": 44464,
+      "sha256": "0489e2e99fcd724f3841aa5681cc46c15c081de841cee48fc51a192081dbe339"
+    },
+    {
+      "category": "nature",
+      "file": "assets/glb/nature/q-trees-tree-9.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/nature/q-trees-tree-9.glb",
+      "bytes": 47084,
+      "sha256": "f2a96425d9d4632f3faad73b43d6816c68f95bffe166a3a0e768d3f5a563b748"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-advocado-half.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-advocado-half.glb",
+      "bytes": 11240,
+      "sha256": "d7f405407a6592677c3d38f2e0b23334727c30902178a22e6c54f993b68b1c3b"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-beet.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-beet.glb",
+      "bytes": 10372,
+      "sha256": "72a6fa01c97fd23503f5276b4b3ac9698d7f0617abade486c026c4c1a52eccb3"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-burger-cheese-double.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-burger-cheese-double.glb",
+      "bytes": 44420,
+      "sha256": "d82a5ac064d8c4afa696aea945c94ab6f74b419f589703f902b01c1cc0fdd757"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-can.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-can.glb",
+      "bytes": 13708,
+      "sha256": "f3ee6aad23adb6251adbc988652dff430abc781506759a53a8cc7aca6a87db48"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-cheese.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-cheese.glb",
+      "bytes": 60976,
+      "sha256": "092c9326a27fc51edfaa0353c411875993ac109ee5e8923b681cc39fbb6312d1"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-cookie-chocolate.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-cookie-chocolate.glb",
+      "bytes": 12344,
+      "sha256": "bf7894020a6d0d0acd120a69d96a9088b226f5d557b7d7a3441e9fc8169d2fe6"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-cup-coffee.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-cup-coffee.glb",
+      "bytes": 7872,
+      "sha256": "d74652ad1821bc5dedf1b2e1deb4e0ca0c498aa73880e7df5b91e5e729af6f81"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-donut-sprinkles.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-donut-sprinkles.glb",
+      "bytes": 20008,
+      "sha256": "f45946b7e81221e9d45fdfab45ee89eeb095ff0d7fb6a3ad9988919cf587d3b7"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-fries-empty.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-fries-empty.glb",
+      "bytes": 11376,
+      "sha256": "5cdc941c5da4bdb69a3d4152d4f7bab5c47dd02bd43960c2ded0640cc46b84f3"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-honey.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-honey.glb",
+      "bytes": 14888,
+      "sha256": "7a28a642f074e22c0a570789655fda0d7bd33727159ab23831ac7d22bf258a94"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-lemon-half.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-lemon-half.glb",
+      "bytes": 10280,
+      "sha256": "9d4b8dac8b7c0abd5180ef14d74361d8e77d7678e28c4c442ec68b21c35fd207"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-meat-patty.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-meat-patty.glb",
+      "bytes": 9092,
+      "sha256": "7f4e82eed617530fa0ff583f27aa68f19632124fd0160c81354680d928f662e3"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-mushroom-half.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-mushroom-half.glb",
+      "bytes": 7024,
+      "sha256": "24d1aceddf6ce7575718401d86d5469519458982b3f3869fa787fc4aaaecb7be"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-paprika-slice.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-paprika-slice.glb",
+      "bytes": 8988,
+      "sha256": "aa3f8d8e9b3a751e0e73de3c778afc0bdeaad45c62f6fd1d149ddb8472e19324"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-pizza-cutter.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-pizza-cutter.glb",
+      "bytes": 8584,
+      "sha256": "eb8501836d67ac68e51b89ecfa2df61f80e1e13bba16d619176d8d3be829f495"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-popsicle.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-popsicle.glb",
+      "bytes": 8116,
+      "sha256": "c599de8f09da9251563c660d5d2e41719e1654ea662b2a33f0da98d9501d6dff"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-rollingpin.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-rollingpin.glb",
+      "bytes": 14304,
+      "sha256": "5be3027c6764a3d09f18113ab5e4714d875f77dfc832a22ab7b42df90643ceed"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-soda-can-crushed.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-soda-can-crushed.glb",
+      "bytes": 21304,
+      "sha256": "6c052d69d4ec25083f05619bd48086d1666b0ddc9ddec5f6859fcd1f847be554"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-sundae.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-sundae.glb",
+      "bytes": 26416,
+      "sha256": "3c2aee04e5a74225a4566dca7cfa80b97ef87673d3fdcd40703d06de80b68797"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-food-utensil-knife.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-food-utensil-knife.glb",
+      "bytes": 3492,
+      "sha256": "a8478aa01fa5113bba0cd39fdf9c1de3436d4b6c5a6dbc4a826e7fed958badc7"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-furniture-bathroomcabinet.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-furniture-bathroomcabinet.glb",
+      "bytes": 7216,
+      "sha256": "9db540227acaaedbbadc6a085f4a00460b73944e608afaad4770e53238a3b7f8"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-furniture-bench.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-furniture-bench.glb",
+      "bytes": 10756,
+      "sha256": "ba05a6d23a5a5a44da016757632070e47ff7587ce10e2f6d6d52328b4cf5489b"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-furniture-cabinetbeddrawer.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-furniture-cabinetbeddrawer.glb",
+      "bytes": 16088,
+      "sha256": "e3dfd2e120af3d4d29b66509e317452cd15bd3f57ac8945575462c582adc6de8"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-furniture-chairdesk.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-furniture-chairdesk.glb",
+      "bytes": 39016,
+      "sha256": "46406619186034cbe92b19b79a5f1a8e3f442a17a70a7524ef2c0ad0f35095c6"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-furniture-deskcorner.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-furniture-deskcorner.glb",
+      "bytes": 17984,
+      "sha256": "a6a77ba0083d5ecd34ad50f738867b03ed7b7f469429bb1acc78f423bcc3f034"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-furniture-hoodmodern.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-furniture-hoodmodern.glb",
+      "bytes": 3968,
+      "sha256": "f5ac7dbadd1d98813c48315e56fa6ab2e8783870b1fb7be30825177bbf2b2afe"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-furniture-kitchencabinetupperdouble.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-furniture-kitchencabinetupperdouble.glb",
+      "bytes": 18184,
+      "sha256": "7b2abd976f2e8f1727d6ba23490aaf5fe18db9c5ac66e729ef6fe8de835c039e"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-furniture-kitchenstoveelectric.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-furniture-kitchenstoveelectric.glb",
+      "bytes": 18604,
+      "sha256": "cf646b960d7dfed1fac27898ff6de1f0671cfa33beecbed06ead7d0684517392"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-furniture-loungedesignchair.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-furniture-loungedesignchair.glb",
+      "bytes": 9132,
+      "sha256": "312e4da258dbaf3e26c4c2aaca099379f5fda4483fe713db0f6aba5f7509099a"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-furniture-pillowbluelong.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-furniture-pillowbluelong.glb",
+      "bytes": 5084,
+      "sha256": "093d8a4a7df9accde447226bcaa9658645376b2b940a6618c2837767a966def8"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-furniture-rugrounded.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-furniture-rugrounded.glb",
+      "bytes": 10876,
+      "sha256": "2ef5cc634bb1060a1a5774cfcaf6e11c235791c99d6b59da5fdbc09edfb95a68"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-furniture-stairsopen.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-furniture-stairsopen.glb",
+      "bytes": 39924,
+      "sha256": "cbfe1dc9fd66f1375f9c79ccff7069923655238fdf49c7c366653d17632453a5"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-furniture-tablecross.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-furniture-tablecross.glb",
+      "bytes": 12140,
+      "sha256": "f0d83392aff5df82f6c9585cadff694643dbd30a4ff2b8bb01a00a7a161338a3"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-furniture-trashcan.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-furniture-trashcan.glb",
+      "bytes": 6452,
+      "sha256": "e0ccc1fe50cbd05386477fdff527171d1cf7c0de2ba7ff3233f8d9561feb2561"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-furniture-washerdryerstacked.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-furniture-washerdryerstacked.glb",
+      "bytes": 64060,
+      "sha256": "efcc2155ef170092dc2602a98179380de3442c2500998a6ca37cc5554d275676"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-mini-market-freezer.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-mini-market-freezer.glb",
+      "bytes": 16956,
+      "sha256": "caaa456e8bc9c7322c0f42dd7cc3ef871963cba890e84b492a57bdce66cfe5c7"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-mini-market-wall.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-mini-market-wall.glb",
+      "bytes": 4352,
+      "sha256": "a926d264ec7d6a4344ee36e732f2f179469bfb727b89e5ada9d61226ff5eff2c"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-survival-box-open.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-survival-box-open.glb",
+      "bytes": 17052,
+      "sha256": "2169e2291052ef9c378af4d6736df3fcff4ebca8fc39cbcdb4b7ad6accdff568"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-survival-fish-large.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-survival-fish-large.glb",
+      "bytes": 31728,
+      "sha256": "c8fc10fdf493cc21751bd5846ea5639268ecc064a82f3a050ee915fdbe2c45e3"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-survival-metal-panel-screws.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-survival-metal-panel-screws.glb",
+      "bytes": 28256,
+      "sha256": "c7b5bcea3aa19ebbcfdbfdc2d52cbb0120176f798186b137231d3f9102e75932"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-survival-rock-c.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-survival-rock-c.glb",
+      "bytes": 11692,
+      "sha256": "a0f2e78460acfc4e02e029065472360f2e491c389d6e82f02837e3ed643b9d75"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-survival-structure-metal-doorway.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-survival-structure-metal-doorway.glb",
+      "bytes": 18532,
+      "sha256": "c91e83d64cc0991e73758fe722618e07b0c282894f7a3f4b9040209a6d006b9e"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-survival-tool-axe-upgraded.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-survival-tool-axe-upgraded.glb",
+      "bytes": 13132,
+      "sha256": "18ffed02c818a25bc0a87609ccebdf3c55e238131efa2c50bdd6991fc6a2d8f2"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-survival-tree-autumn-tall.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-survival-tree-autumn-tall.glb",
+      "bytes": 19748,
+      "sha256": "4d06aab26b6a4decf3888d637b6d3bb5199ecace33cb914fac1afdc2718ab2f9"
+    },
+    {
+      "category": "props",
+      "file": "assets/glb/props/k-survival-workbench.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/props/k-survival-workbench.glb",
+      "bytes": 26104,
+      "sha256": "bf72d2d535fa29127e5078a6c4c2023a74fa5cd7d02d91ad550e897e088e1dc8"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-animal-bison.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-animal-bison.glb",
+      "bytes": 45120,
+      "sha256": "5ea84c8e9e6aa717125881096450436db320cfd22dcc31300807ea9c3d24040b"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-column-low.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-column-low.glb",
+      "bytes": 2900,
+      "sha256": "f38ce494f9b7966e186329df71972a5f581df3e77c86edb429bdba0a67683bd8"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-crate.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-crate.glb",
+      "bytes": 18064,
+      "sha256": "7dec224fbdd2297524c56fe3b4fa79fe6c5854f4b699a9e2e2c21ce6f008738c"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-figurine-cube.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-figurine-cube.glb",
+      "bytes": 120816,
+      "sha256": "c5a9585e098eded9ee939e0176038e85401a5f25ebf134b93013c7a54e097cf1"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-floor-square.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-floor-square.glb",
+      "bytes": 2340,
+      "sha256": "873232210ff286b26bb6bfc371d3c6c96479a5b667f2927de3bcf06b1114d5af"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-indicator-round-a.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-indicator-round-a.glb",
+      "bytes": 6544,
+      "sha256": "733b850bcc9e874e596e89d93e02c6e8e778142f7537e426b91046a8dfa9bf28"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-indicator-special-arrow.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-indicator-special-arrow.glb",
+      "bytes": 2516,
+      "sha256": "9425f205baebed1a2b9b01dc0c838a43d9c3f4c0ecfc7f23eb16adc0f51d3db1"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-indicator-square-f.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-indicator-square-f.glb",
+      "bytes": 6560,
+      "sha256": "dd47dc5dca47e6792f40b117a50ebd0406b71856c579a4b501d3704200532a55"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-number-2.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-number-2.glb",
+      "bytes": 7104,
+      "sha256": "a6c380802a3b179878cf7e66757b6e2300987b1416db6031f1d2cd4354945a4f"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-number-9.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-number-9.glb",
+      "bytes": 6816,
+      "sha256": "c6565d2247a3f144eb8aeeeee40935f0e3451503ae4fe50418f0ea8e272b4ded"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-number-double-7.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-number-double-7.glb",
+      "bytes": 7208,
+      "sha256": "29989409fc223dd6934b1d59e8025a1eff6d31f9158f2f5a930d0c470ad8f88a"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-pipe-split.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-pipe-split.glb",
+      "bytes": 9360,
+      "sha256": "80e7fec03e8d92af055ac0912e8e44b05693f2a36f9258fe37bcba86b689fb2a"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-shape-cylinder.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-shape-cylinder.glb",
+      "bytes": 5252,
+      "sha256": "10f17a513695cc355fb2c63d0aaaa01384cc80f1079e8df5bd90535c11222836"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-shape-hollow-hexagon.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-shape-hollow-hexagon.glb",
+      "bytes": 5620,
+      "sha256": "cb0a3008e155caa279e5547d1b453ed7822d0e36a691a2505552a8e490cd2f21"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-stairs-diagonal.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-stairs-diagonal.glb",
+      "bytes": 4956,
+      "sha256": "3857a5c83361d72691de2d71e29d841700d083eca2c0b9988b3a0d6a307443e2"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-target-b-square.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-target-b-square.glb",
+      "bytes": 7424,
+      "sha256": "8a07db7f305fdf214eae97c9c1e5f1f6f2c43238d1200a287056c68fab4aae71"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-wall-diagonal-low.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-wall-diagonal-low.glb",
+      "bytes": 4056,
+      "sha256": "187639bbd1d6982b1e20c0834d537ad1cbe108f327d1fb1a0a243b468c0f0ad7"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-wall-low.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-wall-low.glb",
+      "bytes": 2860,
+      "sha256": "863ccc8a191711fd1cc8c8a10eec18acf7437fc4295685f06aa25874b02e4f42"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-wall-window-cutout-medium.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-wall-window-cutout-medium.glb",
+      "bytes": 4124,
+      "sha256": "ba061d130189de2c05b7c7781173e681a474bd017924bfffe36b10d9e0aad4fc"
+    },
+    {
+      "category": "prototype",
+      "file": "assets/glb/prototype/k-prototype-wheelchair.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/prototype/k-prototype-wheelchair.glb",
+      "bytes": 27688,
+      "sha256": "1636d5e6ecc440f8527feec34a081ff82d26fcc302f0f168cd655df437a1b6b8"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-modular-space-cables.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-modular-space-cables.glb",
+      "bytes": 42612,
+      "sha256": "f689e942aad71167bde86c559061aea03537bfb07f2851aeac9fb538fec72526"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-modular-space-room-large.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-modular-space-room-large.glb",
+      "bytes": 942712,
+      "sha256": "fc418d3747a037f8889a028a9ebcfc7f6d07007495e2d80fb515e1a380923533"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-modular-space-template-wall-half.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-modular-space-template-wall-half.glb",
+      "bytes": 10440,
+      "sha256": "07cbcb4603635489698f30b66f748e7d13fb19d2303dc6468d787b73bf14976f"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-space-corridor-detailed.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-space-corridor-detailed.glb",
+      "bytes": 11680,
+      "sha256": "676a58e8085f3c5766a9dda6ba521f06a48d2d431379745bbf608e04ae34fb4b"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-space-crater.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-space-crater.glb",
+      "bytes": 5684,
+      "sha256": "8b872ebe7358e1d5f08c600ed43f61d4d0dbbd03274a718424c599778915b175"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-space-machine-barrellarge.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-space-machine-barrellarge.glb",
+      "bytes": 13880,
+      "sha256": "3c156127373395cd45bfb7772936c56b06e4bcf33101da7a5030f17e5d8acae5"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-space-monorail-trainfront.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-space-monorail-trainfront.glb",
+      "bytes": 17128,
+      "sha256": "7291b45dedec952daf0e2188235518757953f82df616f7d6029a2ce5f08102f9"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-space-pipe-straight.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-space-pipe-straight.glb",
+      "bytes": 6492,
+      "sha256": "3386146dbfa9a9f2c7bcc5a6599a3c9d43a9e029c26f61b345ff6b16df80e6a1"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-space-rail-middle.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-space-rail-middle.glb",
+      "bytes": 5112,
+      "sha256": "b878570f913e81e8eca95d4517fe2679a88e8b6e654fda262f281640bb995922"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-space-rocks-smalla.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-space-rocks-smalla.glb",
+      "bytes": 6044,
+      "sha256": "4c56d53f1da96654ed02041c0cb493c30de266f0d273d528e5ac92b92e6edb8b"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-space-station-bed-single.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-space-station-bed-single.glb",
+      "bytes": 6480,
+      "sha256": "5eca54cb1f72da773380ded3a326e1c116e9353aebdf202b9353ed7ddc1cc6db"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-space-station-display-wall.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-space-station-display-wall.glb",
+      "bytes": 8776,
+      "sha256": "64eb414b4ae9c665b8ef95711d8bade6285b0a7f6dfb8f1f8bd51a67ab4dec89"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-space-station-pipe-ring-colored.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-space-station-pipe-ring-colored.glb",
+      "bytes": 5368,
+      "sha256": "037a65be81225b9a59d4bc51fb53e047b336d710ef2d5c950b9e3768f072eb45"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-space-station-stairs-small-edges-handrail.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-space-station-stairs-small-edges-handrail.glb",
+      "bytes": 14268,
+      "sha256": "4eda8c348ecf3130060aba270b39f18641acf80dad967ded2cc20707fbf85fd3"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-space-station-wall-corner.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-space-station-wall-corner.glb",
+      "bytes": 9332,
+      "sha256": "95dffaca238fbb3bc59a7209ef24fb624aa03998ccf9091e9df1c5cd907a22be"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-space-structure-closed.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-space-structure-closed.glb",
+      "bytes": 15604,
+      "sha256": "1020c2f86d3653caf475690c632838ac54e4adc963abc7831c6056f71499bff3"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/k-space-terrain-sideend.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/k-space-terrain-sideend.glb",
+      "bytes": 2992,
+      "sha256": "beb6c686f265afc7df892751a16f91e97ee850d06de817343365433c689ec097"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/q-scifi-ess-prop-barrel1.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/q-scifi-ess-prop-barrel1.glb",
+      "bytes": 682576,
+      "sha256": "c55368edca2b3b1ae278ff11996031eeb9a208b21e41eb9730408e8153435801"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/q-scifi-ess-prop-mug.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/q-scifi-ess-prop-mug.glb",
+      "bytes": 325776,
+      "sha256": "9a37d6b3a59bb0589b8f820e280b97a274720b1106520c0d2c70a90699a44a6c"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/q-scifi-mod-bottomsimple-corner-round-outer.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/q-scifi-mod-bottomsimple-corner-round-outer.glb",
+      "bytes": 8464,
+      "sha256": "4f533d5ccbe432277f75900ee34133c1ffbea8830c98bf2c498c9497b2aa1774"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/q-scifi-mod-decal-5.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/q-scifi-mod-decal-5.glb",
+      "bytes": 1840,
+      "sha256": "c0ef53d4b0ea349e5824238e502e21584a9b9496140e41c266fd60b06d269f4a"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/q-scifi-mod-decal-sign.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/q-scifi-mod-decal-sign.glb",
+      "bytes": 1848,
+      "sha256": "c9d9c4ba55bbf623fb20fa81d1c31e3a4e5f2a288e7cc8977810e587aa23d72b"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/q-scifi-mod-platform-metal.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/q-scifi-mod-platform-metal.glb",
+      "bytes": 2504,
+      "sha256": "c9f372a0c02c1773f11e98d5471889d20cb92e673c16a56709fd907c1ec45cb6"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/q-scifi-mod-platform-squares.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/q-scifi-mod-platform-squares.glb",
+      "bytes": 3384,
+      "sha256": "02a44e32bf2e88633c4345ca7a10b0f5cac0f5a985e679f285e42e43f634087d"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/q-scifi-mod-prop-itemholder.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/q-scifi-mod-prop-itemholder.glb",
+      "bytes": 12456,
+      "sha256": "d3feac624ccafd2d288b2fd902dc435c84dd0b617b222bf95dbb84805ff6a3aa"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/q-scifi-mod-shortwall-accentstrip-corner-inner.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/q-scifi-mod-shortwall-accentstrip-corner-inner.glb",
+      "bytes": 5184,
+      "sha256": "362fb5f3036a0113da75fc7914b5ffed3bafba68d500c7c49d36d7dcbd39f06e"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/q-scifi-mod-shortwall-simple1-corner-inner.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/q-scifi-mod-shortwall-simple1-corner-inner.glb",
+      "bytes": 3656,
+      "sha256": "60be5768598876595a0989db7d44763f39612ef79bfbb0e226ff856437360e53"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/q-scifi-mod-topcables-corner-square-inner.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/q-scifi-mod-topcables-corner-square-inner.glb",
+      "bytes": 123456,
+      "sha256": "b34209f06ffe0602dae1f2fddecfe0d6887a46c10ee741a5a1fb6bf1ff43533e"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/q-scifi-mod-wallastra-straight-broken.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/q-scifi-mod-wallastra-straight-broken.glb",
+      "bytes": 165880,
+      "sha256": "9438f5fe364b0c63e79c89a3ac24f3517be5a9a07067fc561dae4d6fb31e9519"
+    },
+    {
+      "category": "sci-fi",
+      "file": "assets/glb/sci-fi/q-scifi-mod-wallwindow-straight.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/sci-fi/q-scifi-mod-wallwindow-straight.glb",
+      "bytes": 23808,
+      "sha256": "202ae000ed53187fa342b51b8c95983bc74bdeb82025609f5caa301b7c49736f"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-car-ambulance.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-car-ambulance.glb",
+      "bytes": 233612,
+      "sha256": "9e429e2b6202c0d78d0c38b2adbaae6b77716bb2a0f6fbb2811556e1fb31edba"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-car-debris-tire.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-car-debris-tire.glb",
+      "bytes": 26548,
+      "sha256": "7c3f5968244e2c617c698820e943493b8480c7bef8535fbab04d4a501b3489e9"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-car-suv-luxury.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-car-suv-luxury.glb",
+      "bytes": 175908,
+      "sha256": "9e2a79dc050189d4555a88d2e9da0f30ff946ba74f1d43b5b3bda3c193d1f7d7"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-racing-bannertowergreen.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-racing-bannertowergreen.glb",
+      "bytes": 34000,
+      "sha256": "784d3dd3401c461aafa8fc85c7fa1be6e9b41404f7bdb3f4940b007a0a9e3854"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-racing-flagtankco.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-racing-flagtankco.glb",
+      "bytes": 18716,
+      "sha256": "6673a7431f9f9f0789358645fa75129db42c33bb24c04601599cfddcfb724bf0"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-racing-pitsgarage.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-racing-pitsgarage.glb",
+      "bytes": 13028,
+      "sha256": "db73d2ebd70763380ef872ffd2a399eb72c979f96c5a3c1ab377d93670204a23"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-racing-roadcornerbridgelarge.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-racing-roadcornerbridgelarge.glb",
+      "bytes": 20920,
+      "sha256": "00e7bb113d47937352cbfbd5cd71ac7e5587b110e5796de9edef228c634fa4cf"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-racing-roadcornersmall.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-racing-roadcornersmall.glb",
+      "bytes": 14668,
+      "sha256": "6b5005c8266a2447be176c1d04584f299db4a13bb0a259419584e3c81437f6a4"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-racing-roadramplongcurvedwall.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-racing-roadramplongcurvedwall.glb",
+      "bytes": 30960,
+      "sha256": "cc00a86ffeb6c81e91ca0fe7643fd401df89454ad6a3d330654631f73a285981"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-racing-roadstraightlong.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-racing-roadstraightlong.glb",
+      "bytes": 3652,
+      "sha256": "373339cbec076e9ae2dbb77795826268d2b21bf4bea48b3e58ad8267b5d281e4"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-toy-car-item-box.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-toy-car-item-box.glb",
+      "bytes": 18768,
+      "sha256": "314b75f3e8c3e99ef189d8c5c5ab911fe9d6bed274bb4658881129b2161d1925"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-toy-car-track-narrow-corner-small.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-toy-car-track-narrow-corner-small.glb",
+      "bytes": 19284,
+      "sha256": "fec1ddbcfd93385aae7897a54b9cb0b2aab621a460eacd64900286502e001eaf"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-toy-car-track-narrow.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-toy-car-track-narrow.glb",
+      "bytes": 4100,
+      "sha256": "03e16e1b14ebb111c997952945401eb6509deea66f3879386d877607205bb9fe"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-toy-car-track-road-narrow-straight-skew-left-side.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-toy-car-track-road-narrow-straight-skew-left-side.glb",
+      "bytes": 27780,
+      "sha256": "53ab20222f8c6d56dd2b117effb3293fc3fbd482b9730f1d592af9e2564e06ea"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-toy-car-track-road-wide-straight-bump-up.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-toy-car-track-road-wide-straight-bump-up.glb",
+      "bytes": 31716,
+      "sha256": "6b5c67ed198e44730a508d161111ecc6f0d4dc52763427b79d31b72835354f9b"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-toy-car-track-striped-narrow-curve.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-toy-car-track-striped-narrow-curve.glb",
+      "bytes": 23684,
+      "sha256": "3d9319d72e4ad9f2d826e0d0787f3922723b093c841a767022fe32dccd320862"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-toy-car-track-striped-wide-cap-back.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-toy-car-track-striped-wide-cap-back.glb",
+      "bytes": 5348,
+      "sha256": "386387d065a7b287f1dee585a55dd21733cc0c503dee8aee452403229896a55b"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-toy-car-track-striped-wide-straight-skew-right-side.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-toy-car-track-striped-wide-straight-skew-right-side.glb",
+      "bytes": 20944,
+      "sha256": "70de48f7f4604a8a2a2b2447fe9c124b9a91cb84c21b9cfbbb89dafd0dc21d2e"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-toy-car-track-wide-straight-hill-complete-half.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-toy-car-track-wide-straight-hill-complete-half.glb",
+      "bytes": 21796,
+      "sha256": "641224014d1c6803022c7b8768b3790ff5d5471c7201cadbf8c1fa5a53226cce"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-toy-car-vehicle-truck.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-toy-car-vehicle-truck.glb",
+      "bytes": 103488,
+      "sha256": "7de382da801189fcbf8672ae18ac97af6aa3e248234d9e50cd7debe16475e69b"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-train-railroad-damaged-straight-bend.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-train-railroad-damaged-straight-bend.glb",
+      "bytes": 36432,
+      "sha256": "a738effbf8d9996f60b404d76ce19f803c69b62578bc5788c309bb57470d2cb2"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-train-railroad-rail-straight-bend-large.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-train-railroad-rail-straight-bend-large.glb",
+      "bytes": 25076,
+      "sha256": "8f75c79edc314a6e3bc0e855f012f50a81e20dcbc94c687d54e8cbc6d4fb5ca3"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-train-railroad-straight-bump-up.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-train-railroad-straight-bump-up.glb",
+      "bytes": 38120,
+      "sha256": "143a5e57a34ba83118478cd058edd5ac174a5401c8ac1e6980e794d483cff56f"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-train-train-carriage-box.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-train-train-carriage-box.glb",
+      "bytes": 98768,
+      "sha256": "6b594f3f7ef779879043219e2ee79eb37523427e2100855296a0c9662b36689c"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-train-train-diesel-box-b.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-train-train-diesel-box-b.glb",
+      "bytes": 113124,
+      "sha256": "5e4adfffe4274921addb04d8ce463edac001de63cbd8e77e92b00d29d9f2b81a"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-train-train-electric-subway-c.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-train-train-electric-subway-c.glb",
+      "bytes": 140064,
+      "sha256": "155052faeb23becec3578864d5b1618b73a95b15d6fb7f4d175836b1a04b6950"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-watercraft-boat-house-d.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-watercraft-boat-house-d.glb",
+      "bytes": 48676,
+      "sha256": "3af440cd1729d9d3633d34e99df5c52e173bc809c15fe2ae03a41236dbb57516"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-watercraft-boat-tug-a.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-watercraft-boat-tug-a.glb",
+      "bytes": 41036,
+      "sha256": "02bae14474daa601658692fb7737fc7b7547a869412590243e08e883b8ba3985"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/k-watercraft-ship-cargo-c.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/k-watercraft-ship-cargo-c.glb",
+      "bytes": 31600,
+      "sha256": "dafbf1e0543e65585af2846932f66e2ac6561dab303174aa71b7fc61807f8677"
+    },
+    {
+      "category": "vehicles",
+      "file": "assets/glb/vehicles/q-ships-spaceship5.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/vehicles/q-ships-spaceship5.glb",
+      "bytes": 33400,
+      "sha256": "1bf5368173179d3e79701b2b08be8c252b883502bc4104ba198817546cb37b96"
+    },
+    {
+      "category": "weapons",
+      "file": "assets/glb/weapons/k-blaster-blaster-a.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/weapons/k-blaster-blaster-a.glb",
+      "bytes": 44992,
+      "sha256": "d6d6fe0ec5baf21d7717449220799d45b95d2d663ace7b22612b255dc1a8b308"
+    },
+    {
+      "category": "weapons",
+      "file": "assets/glb/weapons/k-blaster-blaster-j.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/weapons/k-blaster-blaster-j.glb",
+      "bytes": 50632,
+      "sha256": "d0d077820b8b840e0f41947dcb4d05960d94ede7431ae3c5e137847771a2f6a1"
+    },
+    {
+      "category": "weapons",
+      "file": "assets/glb/weapons/k-blaster-bullet-foam-tip-thick.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/weapons/k-blaster-bullet-foam-tip-thick.glb",
+      "bytes": 5756,
+      "sha256": "27cedf72c41ff00ca1034eca4fb71b9d6e096f538f86f1f0221f9aa4350b6b58"
+    },
+    {
+      "category": "weapons",
+      "file": "assets/glb/weapons/k-blaster-grenade-b.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/weapons/k-blaster-grenade-b.glb",
+      "bytes": 16216,
+      "sha256": "d36dfabf6c8b5d40ffead1d421934b4aae126f0e55a500d78f1b7d3ddaa4c7cc"
+    },
+    {
+      "category": "weapons",
+      "file": "assets/glb/weapons/k-blaster-target-fragment-small.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/weapons/k-blaster-target-fragment-small.glb",
+      "bytes": 2996,
+      "sha256": "7bf18ac45f838c27956b8f32163a72914b1514fa4f593c38d17478a1631a9118"
+    },
+    {
+      "category": "weapons",
+      "file": "assets/glb/weapons/k-weapon-ammo-uzi.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/weapons/k-weapon-ammo-uzi.glb",
+      "bytes": 62276,
+      "sha256": "ee6f100ae3c43a9f092122223b976e9d23c9006cfc18aa44c50761368d8c6a9b"
+    },
+    {
+      "category": "weapons",
+      "file": "assets/glb/weapons/k-weapon-kniferound-sharp.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/weapons/k-weapon-kniferound-sharp.glb",
+      "bytes": 8964,
+      "sha256": "75aaec1330d0424c8d31e82db4d0b7c2e09ab890135b75c31cba94f5346293df"
+    },
+    {
+      "category": "weapons",
+      "file": "assets/glb/weapons/k-weapon-shotgunshort.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/weapons/k-weapon-shotgunshort.glb",
+      "bytes": 54404,
+      "sha256": "070d10da6deda6088bfc59e516cd10a3a63deac65848b122fd4a2ffdec9d9c12"
+    },
+    {
+      "category": "weapons",
+      "file": "assets/glb/weapons/k-weapon-uzisilencer.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/weapons/k-weapon-uzisilencer.glb",
+      "bytes": 50832,
+      "sha256": "6894545dd25284a06004d4d196187eb45c1df215ca8fa4a9f0663f2f8cd86894"
+    },
+    {
+      "category": "weapons",
+      "file": "assets/glb/weapons/q-guns50-assaultrifle2-3.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/weapons/q-guns50-assaultrifle2-3.glb",
+      "bytes": 112932,
+      "sha256": "fca85d5348b5e1a79cd0215109623477719e0a1f28e9dbdcb81eb5dd54ddfaae"
+    },
+    {
+      "category": "weapons",
+      "file": "assets/glb/weapons/q-guns50-pistol-1.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/weapons/q-guns50-pistol-1.glb",
+      "bytes": 61520,
+      "sha256": "c12f249133900ce7dde89025d04c0cd097659d077f513b43fd3a3f3bdd80bc38"
+    },
+    {
+      "category": "weapons",
+      "file": "assets/glb/weapons/q-guns50-revolver-4.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/weapons/q-guns50-revolver-4.glb",
+      "bytes": 50124,
+      "sha256": "f1052e74434bddcb2d5cb156165aeb88732bcbf76b972766d5b0dc6c16eb7030"
+    },
+    {
+      "category": "weapons",
+      "file": "assets/glb/weapons/q-guns50-shotgun-sawedoff.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/weapons/q-guns50-shotgun-sawedoff.glb",
+      "bytes": 56528,
+      "sha256": "82c32342cbe508443dea7425b28ff3d2fc79818f16de1a98356ee124b5e08749"
+    },
+    {
+      "category": "weapons",
+      "file": "assets/glb/weapons/q-guns50-sniperrifle-4.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/weapons/q-guns50-sniperrifle-4.glb",
+      "bytes": 78160,
+      "sha256": "76dda5a2f53deb5cd4088f52303b2a7a4d90fbb5a7dbb02efb147b1d48a847a9"
+    },
+    {
+      "category": "weapons",
+      "file": "assets/glb/weapons/q-guns50-tripod.glb",
+      "source": "https://github.com/Touhid-HZ/shooter-asset-library/blob/main/assets/weapons/q-guns50-tripod.glb",
+      "bytes": 39616,
+      "sha256": "a668ea03cee70fcc3ca6b8c4748ea7665f01c22faa485a6913319b7bbdf2811c"
+    }
+  ]
+}
