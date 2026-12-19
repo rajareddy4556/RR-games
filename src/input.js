@@ -6,10 +6,12 @@ export class InputController {
   bindTouch(){
     document.querySelectorAll("[data-control]").forEach(button=>{
       const key=button.dataset.control;
-      const down=e=>{e.preventDefault();this.state[key]=true;button.setPointerCapture?.(e.pointerId)};
-      const up=e=>{e.preventDefault();this.state[key]=false};
-      button.addEventListener("pointerdown",down);
+      const down=e=>{e.preventDefault();this.state[key]=true;};
+      const up=e=>{e.preventDefault();this.state[key]=false;};
+      button.addEventListener("pointerdown",down,{passive:false});
       ["pointerup","pointercancel","lostpointercapture"].forEach(type=>button.addEventListener(type,up));
+      window.addEventListener("pointerup",up);
+      window.addEventListener("pointercancel",up);
       button.addEventListener("contextmenu",e=>e.preventDefault());
     });
   }
