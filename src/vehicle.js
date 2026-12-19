@@ -6,34 +6,45 @@ const carGLBAssets = {
  red: "https://cdn.mint.gg/owned-artifacts/a48562173ee793d79703636cb0ccc623ae9b75bd3299837797fbad45f7dc6946",
  green: "https://cdn.mint.gg/owned-artifacts/dd322a70526f19c1f472436d7f3bd9631d969debb5148809449bf6fc7a8a858e"
 };
+const glbLoadTokens = new WeakMap();
 export function upgradeCarWithGLB(root, modelKey="gray") {
  const url = carGLBAssets[modelKey] || carGLBAssets.gray;
+ const token = (glbLoadTokens.get(root) || 0) + 1;
+ glbLoadTokens.set(root, token);
  const loader = new GLTFLoader();
- return new Promise((resolve,reject)=>loader.load(url, gltf=>{
-   const model = gltf.scene;
+ return new Promise((resolve,reject)=>loader.load(url,gltf=>{
+   if (glbLoadTokens.get(root) !== token) { resolve(root); return; }
+   const model = gltf?.scene;
+   if (!model) { reject(new Error("GLB contains no scene")); return; }
    model.rotation.y = Math.PI;
    model.updateMatrixWorld(true);
    let bounds = new THREE.Box3().setFromObject(model);
    const size = bounds.getSize(new THREE.Vector3());
    const longest = Math.max(size.x,size.z);
-   if (!Number.isFinite(longest) || longest < .01) { reject(new Error("GLB has invalid dimensions")); return; }
+   if (!Number.isFinite(longest) || longest < .01 || !Number.isFinite(size.y) || size.y < .001) {
+     reject(new Error("GLB has invalid dimensions")); return;
+   }
    model.scale.setScalar(4.25/longest);
    model.updateMatrixWorld(true);
    bounds = new THREE.Box3().setFromObject(model);
    const center = bounds.getCenter(new THREE.Vector3());
-   model.position.x -= center.x;
-   model.position.y -= bounds.min.y;
-   model.position.z -= center.z;
+   model.position.set(-center.x,-bounds.min.y,-center.z);
    root.clear();
    root.add(model);
    const steeringWheel = new THREE.Group();
+   steeringWheel.position.set(0,1.25,-.45);
+   const wheelMat = new THREE.MeshStandardMaterial({color:0x171b20,roughness:.55});
+   const ring = new THREE.Mesh(new THREE.TorusGeometry(.29,.035,8,24),wheelMat);
+   steeringWheel.add(ring);
+   const spoke = new THREE.Mesh(new THREE.BoxGeometry(.045,.42,.045),wheelMat);
+   steeringWheel.add(spoke);
    root.add(steeringWheel);
    root.userData.wheels = [];
    root.userData.steeringWheel = steeringWheel;
    root.userData.glbModel = model;
    root.userData.setPaint = ()=>{};
    resolve(root);
- },undefined,reject));
+ },undefined,error=>reject(error instanceof Error ? error : new Error("Unable to load GLB car model"))));
 }
 
 const material=(color,metalness=.2,roughness=.42)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
