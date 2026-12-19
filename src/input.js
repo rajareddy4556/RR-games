@@ -9,7 +9,7 @@ export class InputController {
       const down=e=>{e.preventDefault();this.state[key]=true;button.setPointerCapture?.(e.pointerId)};
       const up=e=>{e.preventDefault();this.state[key]=false};
       button.addEventListener("pointerdown",down);
-      ["pointerup","pointercancel","lostpointercapture","pointerleave"].forEach(type=>button.addEventListener(type,up));
+      ["pointerup","pointercancel","lostpointercapture"].forEach(type=>button.addEventListener(type,up));
       button.addEventListener("contextmenu",e=>e.preventDefault());
     });
   }
