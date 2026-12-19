@@ -76,7 +76,6 @@ function animate(now){
   camera.lookAt(p.x*.3,1.0,p.z-12);
   camera.fov=THREE.MathUtils.damp(camera.fov,result.boosting?73:66,3.5,dt);
   camera.updateProjectionMatrix();
-  car.rotation.z=THREE.MathUtils.damp(car.rotation.z,car.rotation.z,4,dt);
   speedEl.textContent=String(Math.round(vehicle.speed*3.6)).padStart(3,"0");
   distanceEl.textContent=vehicle.distance.toFixed(2);
   nitroEl.textContent=Math.round(vehicle.nitro)+"%";
