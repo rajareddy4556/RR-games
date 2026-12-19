@@ -36,7 +36,7 @@ export class VehicleController{
   this.heading-=this.steer*(.45+this.speed*.018)*grip*dt;
   this.slip=THREE.MathUtils.damp(this.slip,drifting?-this.steer*.42:0,drifting?2.4:5,dt);
   this.mesh.rotation.y=this.heading;
-  this.mesh.rotation.z=THREE.MathUtils.damp(this.mesh.rotation.z,-this.steer*(drifting?.32:.13),7,dt);
+  this.mesh.rotation.z=THREE.MathUtils.damp(this.mesh.rotation.z,-this.steer*(drifting ? 0.32 : 0.13),7,dt);
   this.mesh.position.x+=Math.sin(this.heading)*this.speed*dt+this.slip*this.speed*dt*.18;
   this.mesh.position.z-=Math.cos(this.heading)*this.speed*dt;
   this.distance+=this.speed*dt/1000;
