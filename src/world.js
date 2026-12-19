@@ -12,7 +12,7 @@ export class OpenPlanet{
  getHeightAt(x,z){
   let h=Math.sin(x*.00135+Math.sin(z*.0011)*1.7)*4.4+Math.sin(z*.00215+x*.0012)*2.4+Math.cos(x*.0024-z*.0014)*1.8+Math.pow(Math.max(0,Math.sin(x*.00072+z*.00091)),2)*7.5+Math.sin(Math.hypot(x-620,z+480)*.008)*1.3;
   const desert=this.desertMask(x,z);h+=desert*(Math.sin(z*.012+x*.004)*4+Math.sin(z*.025-x*.009)*1.2+5);
-  const sea=this.oceanMask(x,z);h=h*(1-sea)+(-10+Math.sin(x*.003+z*.002)*.7)*sea;
+  const sea=this.oceanMask(x,z);h=h*(1-sea)+(-1.2+Math.sin(x*.003+z*.002)*.04)*sea;
   return h;
  }
  biomeColor(x,z,h,out){const f=this.forestMask(x,z),d=this.desertMask(x,z),sea=this.oceanMask(x,z);out.setRGB(.28,.22,.34);out.lerp(new THREE.Color(0x263d36),f*.92);out.lerp(new THREE.Color(0xb18a54),d*.96);out.lerp(new THREE.Color(0x152b43),sea);if(!sea){const tint=THREE.MathUtils.clamp((h-8)/18,0,.45);out.lerp(new THREE.Color(0x817c9a),tint);}}
@@ -28,8 +28,8 @@ export class OpenPlanet{
   const g=new THREE.CircleGeometry(1,112);g.rotateX(-Math.PI/2);
   this.waterBase=g.attributes.position.array.slice();
   this.water=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({color:0x087f9b,roughness:.22,metalness:.25,transparent:true,opacity:.88,clearcoat:.9,clearcoatRoughness:.12,emissive:0x032c4c,emissiveIntensity:.55}));
-  this.water.position.set(850,-1.7,2050);this.water.scale.set(1080,900,1);this.scene.add(this.water);
-  const shore=new THREE.Mesh(new THREE.TorusGeometry(1,0.025,4,128),mat(0x4ed8d0,.5,.1,0x1a888e,.3));shore.rotation.x=-Math.PI/2;shore.position.set(850,-1.2,2050);shore.scale.set(1085,905,1);this.scene.add(shore);
+  this.water.position.set(850,-1.0,2050);this.water.scale.set(1080,900,1);this.scene.add(this.water);
+  const shore=new THREE.Mesh(new THREE.TorusGeometry(1,0.025,4,128),mat(0x4ed8d0,.5,.1,0x1a888e,.3));shore.rotation.x=-Math.PI/2;shore.position.set(850,-.92,2050);shore.scale.set(1085,905,1);this.scene.add(shore);
   this.waveTime=0;
  }
  makeSky(){
@@ -154,7 +154,7 @@ export class OpenPlanet{
   if(this.gate)this.gate.rotation.y=Math.sin(this.time*.12)*.035;
   if(this.citadel){this.citadel.rotation.y=Math.sin(this.time*.045)*.018;}
   for(const animal of this.creatures||[]){const t=this.time*animal.speed+animal.phase,x=animal.baseX+Math.cos(t)*animal.radius,z=animal.baseZ+Math.sin(t*.72)*animal.radius;animal.group.position.set(x,this.getHeightAt(x,z)+Math.abs(Math.sin(t*5))*.45*animal.sz,z);animal.group.rotation.y=Math.atan2(-Math.cos(t*.72)*.72,-Math.sin(t))*-1;for(let i=0;i<animal.legs.length;i++)animal.legs[i].rotation.x=Math.sin(t*6+(i%2)*Math.PI)*.45;}
-  if(this.water){this.waveTime+=dt;const p=this.water.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=this.waterBase[i*3],z=this.waterBase[i*3+2];p.setY(i,Math.sin(x*34+this.waveTime*1.5)*.003+Math.cos(z*27+this.waveTime)*.003);}p.needsUpdate=true;this.water.geometry.computeVertexNormals();}
+  if(this.water){this.waveTime+=dt;const p=this.water.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=this.waterBase[i*3],z=this.waterBase[i*3+2];p.setY(i,Math.sin(x*3.4+this.waveTime*1.5)*.035+Math.cos(z*2.7+this.waveTime)*.035);}p.needsUpdate=true;this.water.geometry.computeVertexNormals();}
   if(this.rain.visible){const p=this.weatherGeo.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i)+carX,y=p.getY(i),z=p.getZ(i)+carZ;y-=dt*75;if(y<0)y=80;p.setXYZ(i,x-carX,y,z-carZ);}p.needsUpdate=true;this.rain.position.set(carX,0,carZ);}
  }
 }
