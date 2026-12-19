@@ -17,7 +17,7 @@
 </style>
 </head>
 <body>
-<div id="hud"><div id="top"><div class="chip">🌈 HAPPY CITY</div><div class="chip">⭐ <b id="stars">0</b>/90</div><div class="chip">🪙 <b id="coins">0</b></div><div class="chip">📍 <b id="zone">Town</b></div></div><div id="hint">Explore • meet friends • find secret places</div><div id="minimap"><svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 0V100M0 50H100" stroke="#f5e4a8" stroke-width="9"/><path d="M0 20H100M20 0V100M80 0V100M0 80H100" stroke="#6bcf77" stroke-width="4"/></svg><div id="mapdot"></div></div><div id="progress">🏡 Find the town square</div><div id="joy"><div id="knob"></div></div><div id="actions"><button class="small" id="interact" aria-label="Interact">✋</button><button class="small" id="run" aria-label="Run">🏃</button><button id="jump" aria-label="Jump">⬆</button></div></div>
+<div id="hud"><div id="top"><div class="chip">🌈 HAPPY CITY</div><div class="chip">⭐ <b id="stars">0</b>/90</div><div class="chip">🪙 <b id="coins">0</b></div><div class="chip">📍 <b id="zone">Town</b></div></div><div id="hint">Explore • meet friends • find secret places</div><div id="minimap"><svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 0V100M0 50H100" stroke="#f5e4a8" stroke-width="9"/><path d="M0 20H100M20 0V100M80 0V100M0 80H100" stroke="#6bcf77" stroke-width="4"/></svg><div id="mapdot"></div></div><div id="progress">🏡 Find the town square</div><div id="joy"><div id="knob"></div></div><div id="actions"><button class="small" id="weather" aria-label="Change weather">☀️</button><button class="small" id="cameraMode" aria-label="Change camera">📷</button><button class="small" id="interact" aria-label="Interact">✋</button><button class="small" id="run" aria-label="Run">🏃</button><button id="jump" aria-label="Jump">⬆</button></div></div>
 <button id="pause">Ⅱ</button><div id="toast"></div>
 <div id="menu"><div id="panel"><div id="logo">HAPPY CITY<br>EXPLORER 3D</div><p>A little living world full of friendly places, animals, secrets and fun. Walk through town, visit the beach, explore buildings and collect treasures.</p><p><b>Move:</b> left joystick &nbsp; <b>Look:</b> drag screen<br><b>Jump:</b> ⬆ &nbsp; <b>Interact:</b> ✋</p><button id="start">LET'S EXPLORE! ▶</button><p style="font-size:11px">Your adventure saves automatically on this device.</p></div></div>
 <div id="modal" hidden><div class="modalPanel"><h2 id="modalTitle">Happy City</h2><p id="modalText"></p><div id="modalButtons"></div></div></div>
@@ -102,6 +102,9 @@ $('start').onclick=()=>{$('menu').hidden=true;playing=true;toast('Welcome! Find 
 $('pause').onclick=()=>{if(!playing)return;paused=!paused;$('pause').textContent=paused?'▶':'Ⅱ';if(paused)modal('Adventure paused','Take a little break. Your collected treasures are saved.',[{label:'Continue',primary:true,action:()=>{paused=false;$('pause').textContent='Ⅱ'}},{label:'Reset treasures',action:()=>{count=0;coins=0;save();$('stars').textContent=0;$('coins').textContent=0;paused=false}}])};
 $('jump').addEventListener('pointerdown',e=>{e.preventDefault();if(playing&&onGround&&!paused){vy=8.8;onGround=false}});
 $('run').onclick=()=>{runMode=!runMode;$('run').style.background=runMode?'linear-gradient(#ffe878,#ffb52e)':'linear-gradient(#fff,#bcefff)';toast(runMode?'Run mode on':'Walk mode')};
+$('cameraMode').onclick=()=>{cameraMode=(cameraMode+1)%3;toast(['Follow camera','Close camera','Wide camera'][cameraMode])};
+$('weather').onclick=()=>{weatherMode=(weatherMode+1)%3;if(rain){scene.remove(rain);rain.geometry.dispose();rain.material.dispose();rain=null}if(weatherMode===0){scene.background.set(0x80dfff);$('weather').textContent='☀️';toast('Sunny skies!')}else if(weatherMode===1){scene.background.set(0x718ca7);$('weather').textContent='☁️';toast('Cloudy weather')}else{rainGeo=new THREE.BufferGeometry();const pts=[];rainVel=[];for(let i=0;i<360;i++){pts.push((Math.random()-.5)*90,Math.random()*35,(Math.random()-.5)*90);rainVel.push(12+Math.random()*10)}rainGeo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xd8efff,size:.13,transparent:true,opacity:.8}));scene.add(rain);$('weather').textContent='🌧️';toast('A gentle rain shower!')}};
+
 const joy=$('joy'),knob=$('knob');joy.addEventListener('pointerdown',e=>{joyPointer=e.pointerId;joy.setPointerCapture(e.pointerId);joyMove(e)});joy.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer)joyMove(e)});
 function joyMove(e){let r=joy.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),k=Math.min(1,49/(len||1));moveX=dx*k/49;moveY=dy*k/49;knob.style.left=(35+moveX*34)+'px';knob.style.top=(35+moveY*34)+'px'}
 function joyEnd(e){if(e.pointerId===joyPointer){joyPointer=null;moveX=moveY=0;knob.style.left='33px';knob.style.top='33px'}}
@@ -112,8 +115,25 @@ renderer.domElement.addEventListener('pointerup',e=>{if(e.pointerId===lookId)loo
 addEventListener('keydown',e=>{if(['ArrowLeft','a'].includes(e.key))moveX=-1;if(['ArrowRight','d'].includes(e.key))moveX=1;if(['ArrowUp','w'].includes(e.key))moveY=-1;if(['ArrowDown','s'].includes(e.key))moveY=1;if(e.code==='Space'&&onGround){vy=8.8;onGround=false}if(e.key.toLowerCase()==='e')interact()});
 addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))moveX=0;if(['ArrowUp','ArrowDown','w','s'].includes(e.key))moveY=0});
 // enter/exit buildings and friendly interactions
-function enter(b){insideBuilding=b;b.inside=true;player.position.set(b.x,0,b.z+1);toast('Welcome inside '+b.label+'!');modal(b.label,'You stepped inside. Look around this cosy little place. What would you like to do?',[{label:'Look around',primary:true},{label:'Go outside',action:()=>exitBuilding()}]);}
-function exitBuilding(){if(!insideBuilding)return;player.position.set(insideBuilding.x,0,insideBuilding.z-insideBuilding.d/2-3);insideBuilding=null;toast('Back outside!')}
+function enter(b){
+ insideBuilding=b;b.group.visible=false;
+ insideRoom=group(scene,b.x,0,b.z);
+ const floor=mat(0xe8c99b),wall=mat(0xffedcf),trim=mat(0x9d6847);
+ box(insideRoom,0,.08,0,Math.min(10,b.w),.16,Math.min(10,b.d),floor);
+ box(insideRoom,0,1.8,-b.d/2,Math.min(10,b.w),3.6,.18,wall);
+ box(insideRoom,-b.w/2,1.8,0,.18,3.6,Math.min(10,b.d),wall);
+ box(insideRoom,b.w/2,1.8,0,.18,3.6,Math.min(10,b.d),wall);
+ // cosy room furniture changes by building type
+ box(insideRoom,0,.65,-1.4,2.8,1.1,1.2,trim);
+ box(insideRoom,0,1.25,-1.4,2.8,.12,1.2,mat(0xffcf75));
+ box(insideRoom,-2,.45,1.5,1.2,.8,1.2,mat(b.kind==='shop'?0x79c9e8:0x8bbd82));
+ cylinder(insideRoom,2,.55,1.2,.65,1.1,mat(0xffd36a));
+ sphere(insideRoom,2,1.25,1.2,.18,mat(0xfff4c4));
+ for(let i=0;i<3;i++)box(insideRoom,-3+i*3,.35,-3.8,1.1,.7,.16,mat(0x9acfe9));
+ player.position.set(b.x,0,b.z+1.8);camYaw=Math.PI;toast('You entered '+b.label);
+ modal(b.label,'Explore this little room! The town is waiting outside.',[{label:'Explore room',primary:true},{label:'Go outside',action:()=>exitBuilding()}]);
+}
+function exitBuilding(){if(!insideBuilding)return;scene.remove(insideRoom);insideRoom=null;insideBuilding.group.visible=true;player.position.set(insideBuilding.x,0,insideBuilding.z-insideBuilding.d/2-3);insideBuilding=null;toast('Back outside!')}
 function interact(){if(!playing||paused)return;if(insideBuilding){exitBuilding();return}
  let nearest=null,dist=999;for(const b of buildings){let d=Math.hypot(player.position.x-b.x,player.position.z-(b.z-b.d/2-2));if(d<dist){dist=d;nearest=b}}
  if(nearest&&dist<5){enter(nearest);return}
@@ -128,12 +148,12 @@ $('interact').onclick=interact;
 const goals=[{x:0,z:0,name:'Town Square'},{x:-34,z:-32,name:'Green Park'},{x:84,z:0,name:'Sunny Beach'},{x:-58,z:28,name:'Playground'}];let goalIndex=0;
 function updateGoal(){let g=goals[goalIndex];if(!g)return;if(Math.hypot(player.position.x-g.x,player.position.z-g.z)<9){toast('Place discovered: '+g.name+'! +10 coins');coins+=10;$('coins').textContent=coins;goalIndex++;$('progress').textContent=goalIndex<goals.length?'🧭 Next: '+goals[goalIndex].name:'🏆 You explored the whole city!';save();if(goalIndex===goals.length)modal('City Explorer Champion!','You discovered all the big places in Happy City. Keep exploring to find every treasure!',[{label:'Keep exploring',primary:true}])}}
 let last=performance.now();function loop(now){requestAnimationFrame(loop);let dt=Math.min((now-last)/1000,.04);last=now;clock+=dt;
- if(playing&&!paused){dayTime=(dayTime+dt*.0015)%1;let daylight=.45+.55*(.5+.5*Math.sin(dayTime*Math.PI*2));sun.intensity=.35+1.9*daylight;hemi.intensity=.65+1.25*daylight;let sky=new THREE.Color().setHSL(.54,.72,.36+.28*daylight);scene.background=sky;scene.fog.color.copy(sky);
+ if(playing&&!paused){dayTime=(dayTime+dt*.0015)%1;if(rain){const p=rain.geometry.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)-rainVel[i]*dt;if(y<0)y=34;p.setY(i,y)}p.needsUpdate=true;rain.position.x=player.position.x;rain.position.z=player.position.z;}let daylight=.45+.55*(.5+.5*Math.sin(dayTime*Math.PI*2));sun.intensity=.35+1.9*daylight;hemi.intensity=.65+1.25*daylight;let sky=new THREE.Color().setHSL(.54,.72,.36+.28*daylight);scene.background=sky;scene.fog.color.copy(sky);
  let forward=new THREE.Vector3(-Math.sin(camYaw),0,-Math.cos(camYaw)),right=new THREE.Vector3(Math.cos(camYaw),0,-Math.sin(camYaw));let dir=forward.clone().multiplyScalar(-moveY).add(right.multiplyScalar(moveX));if(dir.length()>1)dir.normalize();let speed=runMode?14:8.5;let old=player.position.clone();player.position.addScaledVector(dir,dt*speed);
  // world boundary
  player.position.x=clamp(player.position.x,-108,108);player.position.z=clamp(player.position.z,-108,108);
  // solid building collision, keeping the front doorway accessible
- for(const c of colliders){let dx=player.position.x-c.x,dz=player.position.z-c.z;if(Math.abs(dx)<c.w/2+.55&&Math.abs(dz)<c.d/2+.55){player.position.copy(old);break}}
+ if(!insideBuilding){for(const c of colliders){let dx=player.position.x-c.x,dz=player.position.z-c.z;if(Math.abs(dx)<c.w/2+.55&&Math.abs(dz)<c.d/2+.55){player.position.copy(old);break}}}
  if(dir.lengthSq()>.01)player.rotation.y=Math.atan2(dir.x,dir.z);
  vy-=21*dt;player.position.y+=vy*dt;if(player.position.y<=0){player.position.y=0;vy=0;onGround=true}
  let gait=Math.sin(now*(runMode?.022:.015));torso.position.y=1.3+Math.abs(gait)*.06*(dir.lengthSq()>.01?1:0);legs.forEach((l,i)=>{l.rotation.x=dir.lengthSq()>.01?gait*(i?1:-1)*.45:0});arms.forEach((a,i)=>{a.rotation.x=dir.lengthSq()>.01?-gait*(i?1:-1)*.4:0});
@@ -142,9 +162,9 @@ let last=performance.now();function loop(now){requestAnimationFrame(loop);let dt
  for(let i=0;i<critters.length;i++){let a=critters[i];a.position.x+=Math.sin(clock*.8+i)*dt*.45;a.rotation.y=Math.sin(clock+i)*.2}
  clouds.forEach((c,i)=>{c.position.x+=dt*(.6+i*.04);if(c.position.x>115)c.position.x=-115});
  updateGoal();
- const px=player.position.x,pz=player.position.z;let zone=px>66?'Sunny Beach':px< -12&&pz< -12?'Green Park':px< -42&&pz>12?'Playground':Math.abs(px)<18||Math.abs(pz)<18?'Town Square':'Colour Town';$('zone').textContent=zone;$('mapdot').style.left=(50+px/2.4)+'%';$('mapdot').style.top=(50+pz/2.4)+'%';
+ const px=player.position.x,pz=player.position.z;let zone=insideBuilding?insideBuilding.label: px>66?'Sunny Beach':px< -12&&pz< -12?'Green Park':px< -42&&pz>12?'Playground':Math.abs(px)<18||Math.abs(pz)<18?'Town Square':'Colour Town';$('zone').textContent=zone;$('mapdot').style.left=(50+px/2.4)+'%';$('mapdot').style.top=(50+pz/2.4)+'%';
  }
- const target=new THREE.Vector3(player.position.x,player.position.y+1.35,player.position.z),dist=insideBuilding?6.5:9.5;camera.position.set(target.x+Math.sin(camYaw)*dist*Math.cos(camPitch),target.y+2.8+Math.sin(camPitch)*dist,target.z+Math.cos(camYaw)*dist*Math.cos(camPitch));camera.lookAt(target);renderer.render(scene,camera)}
+ const target=new THREE.Vector3(player.position.x,player.position.y+1.35,player.position.z),dist=insideBuilding?5.5:(cameraMode===1?6.5:cameraMode===2?13:9.5);camera.position.set(target.x+Math.sin(camYaw)*dist*Math.cos(camPitch),target.y+(insideBuilding?2.0:2.8)+Math.sin(camPitch)*dist,target.z+Math.cos(camYaw)*dist*Math.cos(camPitch));camera.lookAt(target);renderer.render(scene,camera)}
 requestAnimationFrame(loop);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.35))});
 </script></body></html>
