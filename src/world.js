@@ -149,7 +149,7 @@ export class OpenPlanet{
  }
  setSun(light){this.sun=light;this.applyWeather();}
  update(dt,carX=0,carZ=0){
-  this.time+=dt;this.weatherTime+=dt;
+  this.time+=dt;this.weatherTime+=dt;if(this.mixers)for(const mixer of this.mixers)mixer.update(dt);
   if(this.weatherTime>48){this.weatherTime=0;this.weatherIndex=(this.weatherIndex+1)%this.weatherNames.length;this.applyWeather();}
   if(this.gate)this.gate.rotation.y=Math.sin(this.time*.12)*.035;
   if(this.citadel){this.citadel.rotation.y=Math.sin(this.time*.045)*.018;}
