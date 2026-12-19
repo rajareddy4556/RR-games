@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import {InputController} from "./input.js";
-import {createCar,VehicleController} from "./vehicle.js";
+import {createCar,upgradeCarWithGLB,VehicleController} from "./vehicle.js";
 import {CityWorld} from "./world.js";
 
 const $ = (s) => document.querySelector(s);
@@ -61,12 +61,13 @@ try {
   scene.add(sun);
 
   const world = new CityWorld(scene);
-  const selectedColor = Number.parseInt($("#carSelect")?.value || "13bce8", 16);
-  const car = createCar(selectedColor);
+  const selectedModel = $("#carSelect")?.value || "gray";
+  const car = createCar(0x13bce8);
   car.position.set(0, 0, 0);
   scene.add(car);
   const vehicle = new VehicleController(car);
   const input = new InputController();
+  upgradeCarWithGLB(car, selectedModel).then(()=>toast("3D GLB CAR LOADED")).catch(error=>{console.warn("GLB car load failed; using built-in fallback",error);toast("3D MODEL UNAVAILABLE · FALLBACK CAR");});
 
   let running = false, paused = false, counting = false, last = performance.now(), cameraMode = "chase";
   const raceLength = 1;
@@ -136,9 +137,9 @@ try {
   $("#pauseBtn")?.addEventListener("click", () => { if (running) setPause(!paused); });
   $("#resume")?.addEventListener("click", () => setPause(false));
   $("#carSelect")?.addEventListener("change", e => {
-    const nextColor = Number.parseInt(e.currentTarget.value, 16);
-    if (Number.isFinite(nextColor)) car.userData.setPaint?.(nextColor);
-    toast("LIVERY UPDATED");
+    const select = e.currentTarget;
+    select.disabled = true;
+    upgradeCarWithGLB(car, select.value).then(()=>toast("3D CAR MODEL LOADED")).catch(error=>{console.warn("Selected GLB failed",error);toast("MODEL LOAD FAILED · KEEPING CURRENT CAR");}).finally(()=>{select.disabled=false;});
   });
   addEventListener("keydown", e => {
     if (e.code === "Escape" && running) setPause(!paused);
